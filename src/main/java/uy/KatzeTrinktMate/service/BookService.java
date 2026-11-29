@@ -1,19 +1,19 @@
 package uy.KatzeTrinktMate.service;
-import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
 
 import java.math.BigDecimal;
 
 public class BookService {
-    private final BookRepository bookRepository = null;
+    private final BookRepository bookRepository;
+
+    public BookService (BookRepository bookRepository){
+        this.bookRepository = bookRepository;
+    }
     
-    //comment for me future: here i'll code validation for check if isbn is duplicate
-    //check if there are many duplicate books
-        // for (Book existBook : bookStorage.values()) {
-        //     if (existBook.getIsbn().trim().equalsIgnoreCase(newBook.getIsbn().trim())) {
-        //         throw new IllegalArgumentException("The book already exists");
-        //     }
-        // } 
+    public void listBooks(){
+        System.out.println();
+    }
+   
 
         
 
@@ -24,3 +24,10 @@ public class BookService {
 
 
 }
+ //comment for me future: here i'll code validation for check if isbn is duplicate
+    //check if there are many duplicate books
+        // for (Book existBook : bookStorage.values()) {
+        //     if (existBook.getIsbn().trim().equalsIgnoreCase(newBook.getIsbn().trim())) {
+        //         throw new IllegalArgumentException("The book already exists");
+        //     }
+        // } 
