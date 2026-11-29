@@ -1,15 +1,14 @@
 package uy.KatzeTrinktMate;
 
+import java.math.BigDecimal;
+
+import uy.KatzeTrinktMate.model.Book;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
-        //code in process. first code the rules then next code here :3
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+    public static void main(String[] args) {
+        Book libro = new Book(1L, "dsadas", "null", "null", 1999, 231, new BigDecimal("150.75"));
+        System.out.println(libro.toString());
     }
 }
