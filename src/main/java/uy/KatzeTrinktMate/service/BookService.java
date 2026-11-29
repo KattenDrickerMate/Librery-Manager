@@ -25,6 +25,8 @@ public class BookService {
     }
 
     public void delBook(Long id) {
+        if (findById(id) == null)
+            throw new BookNotFoundException("Book with id: "+ id +" wasn't found");
         bookRepo.deleteBook(id);
     }
 
