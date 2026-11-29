@@ -10,7 +10,6 @@ import java.util.Optional;
 
 public class BookService {
     private final BookRepository bookRepo;
-
     public BookService(BookRepository bookRepository) {
         this.bookRepo = bookRepository;
     }
