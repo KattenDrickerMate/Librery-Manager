@@ -44,7 +44,12 @@ public class BookService {
             throw new DuplicateIsbnException("The book with isbn: "+ isbn + " already exist");
     }
 
-    
+    public Book addBook(Book bookData){
+        validateFails(bookData);
+        checkIsbnIsUnique(bookData.getIsbn().trim());
+        bookRepo.addBook(bookData);
+        return bookData;
+    }
 
     // Validate that the book exists using findById() before delete it
     public void deleteBook(Long id) {
