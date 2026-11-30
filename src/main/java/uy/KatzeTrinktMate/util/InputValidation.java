@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public class InputValidation {
     // Validations if a number is minuse that zero
     public static boolean numNegative(Long n) {
-        return n != null && Long.signum(n) == -1;
+        return n == null || Long.signum(n) == -1;
     }
 
     public static boolean numNegative(int n) {
