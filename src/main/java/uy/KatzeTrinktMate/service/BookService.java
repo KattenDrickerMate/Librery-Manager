@@ -22,13 +22,13 @@ public class BookService {
     // Validate book fields and throw an exception if any fails
     private void validateBook(Book book) {
         if (book == null)
-            throw new InvalidBookException("The Book can't be null");
+            throw new InvalidBookException("No information has been entered");
         if (inputVal.emptyText(book.getTitle()) || inputVal.emptyText(book.getIsbn())
                 || inputVal.emptyText(book.getAuthor()))
             throw new InvalidBookException("Some fields are empty");
         if (inputVal.priceNegative(book.getPrice()))
             throw new InvalidBookException("The price can't be negative");
-        if (InputValidation.numNegative(book.getStock()))
+        if (inputVal.numNegative(book.getStock()))
             throw new InvalidBookException("The stock can't be negative");
     }
 
@@ -36,24 +36,18 @@ public class BookService {
     public Book findById(Long id) {
         Optional<Book> searchBook = bookRepo.bookForId(id);
         return searchBook.orElseThrow(() -> new BookNotFoundException("Book with id: " + id + " wasn't found"));
-    }   
+    }
 
     public void checkIsbnIsUnique(String isbn) {
         Optional<Book> takeIsbn = bookRepo.bookForISBN(isbn);
-        if (takeIsbn.isPresent()) 
-            throw new DuplicateIsbnException("The book with isbn: "+ isbn + " already exist");
+        if (takeIsbn.isPresent())
+            throw new DuplicateIsbnException("The book with isbn: " + isbn + " already exist");
     }
 
-    public Book addBook(Book bookData){
-        if (bookData == null) 
-            throw new InvalidBookException("No information has benn entered");
-        if (bookData.getIsbn() == null || bookData.getIsbn() == "")
-            throw new InvalidBookException("Input an ISBN to add book");
-
+    public Book addBook(Book bookData) {
         validateBook(bookData);
         checkIsbnIsUnique(bookData.getIsbn().trim());
-        bookRepo.addBook(bookData);
-        return bookData;
+        return bookRepo.addBook(bookData);
     }
 
     // Validate that the book exists using findById() before delete it

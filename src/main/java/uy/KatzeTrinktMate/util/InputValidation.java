@@ -19,7 +19,7 @@ public class InputValidation {
 
     // Validations if a texts is empty or has spaces characters
     public boolean emptyText(String text) {
-        return text == null || text.trim().isEmpty();
+        return text == null || text.isBlank();
     }
 
 }
