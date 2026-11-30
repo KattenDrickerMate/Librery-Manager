@@ -4,7 +4,6 @@ import uy.KatzeTrinktMate.exception.BookNotFoundException;
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,7 +23,7 @@ public class BookService {
         
     }
 
-    public void delBook(Long id) {
+    public void deleteBook(Long id) {
         findById(id);
         bookRepo.deleteBook(id);
     }

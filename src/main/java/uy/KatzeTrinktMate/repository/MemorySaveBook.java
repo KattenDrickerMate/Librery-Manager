@@ -8,7 +8,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 
-import uy.KatzeTrinktMate.exception.BookNotFoundException;
 import uy.KatzeTrinktMate.model.Book;
 
 public class MemorySaveBook implements BookRepository {
@@ -29,9 +28,9 @@ public class MemorySaveBook implements BookRepository {
     @Override
     public Book editBook(Long id, Book editBook) {
         if (id == null || id <= 0)
-            throw new IllegalArgumentException("Invalid book ID");
+            throw new NullPointerException("Invalid book ID");
         if (editBook == null)
-            throw new IllegalArgumentException("Book data can't be null");
+            throw new NullPointerException("Book data can't be null");
 
         Book oldBook = bookStorage.get(id);
         if (oldBook == null)
