@@ -64,7 +64,7 @@ public class MemorySaveBook implements BookRepository {
     @Override
     public Optional<Book> bookForISBN(String isbn) {
         for (Book searchBook : bookStorage.values()) {
-            if (Objects.equals(searchBook.getIsbn().trim(), isbn.trim()))
+            if (searchBook.getIsbn().trim().equalsIgnoreCase(isbn.trim()))
                 return Optional.of(searchBook);
         }
         return Optional.empty();

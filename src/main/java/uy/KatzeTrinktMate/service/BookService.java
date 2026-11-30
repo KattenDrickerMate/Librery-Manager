@@ -1,6 +1,7 @@
 package uy.KatzeTrinktMate.service;
 
 import uy.KatzeTrinktMate.exception.BookNotFoundException;
+import uy.KatzeTrinktMate.exception.DuplicateIsbnException;
 import uy.KatzeTrinktMate.exception.InvalidBookException;
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
@@ -35,6 +36,12 @@ public class BookService {
     public Book findById(Long id) {
         Optional<Book> searchBook = bookRepo.bookForId(id);
         return searchBook.orElseThrow(() -> new BookNotFoundException("Book with id: " + id + " wasn't found"));
+    }   
+
+    public void checkIsbnIsUnique(String isbn) {
+        Optional<Book> takeIsbn = bookRepo.bookForISBN(isbn);
+        if (takeIsbn.isPresent()) 
+            throw new DuplicateIsbnException("The book with isbn: "+ isbn + " already exist");
     }
 
     // Validate that the book exists using findById() before delete it
@@ -47,6 +54,5 @@ public class BookService {
     public List<Book> listBooks() {
         return bookRepo.showBooks();
     }
-
 
 }
