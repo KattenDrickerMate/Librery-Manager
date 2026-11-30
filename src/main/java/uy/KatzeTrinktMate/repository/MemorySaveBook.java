@@ -5,10 +5,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.Optional;
 
 import uy.KatzeTrinktMate.model.Book;
+import uy.KatzeTrinktMate.util.InputValidation;
 
 public class MemorySaveBook implements BookRepository {
     private final Map<Long, Book> bookStorage = new HashMap<>();
@@ -27,8 +27,8 @@ public class MemorySaveBook implements BookRepository {
 
     @Override
     public Book editBook(Long id, Book editBook) {
-        if (id == null || id <= 0)
-            throw new NullPointerException("Invalid book ID");
+        if (InputValidation.numNegative(id))
+            throw new IllegalArgumentException("Invalid book ID");
         if (editBook == null)
             throw new NullPointerException("Book data can't be null");
 
@@ -90,7 +90,7 @@ public class MemorySaveBook implements BookRepository {
 
     @Override
     public void deleteBook(Long id) {
-        if (id == null || id <= 0)
+        if (InputValidation.numNegative(id))
             throw new IllegalArgumentException("Book invalid");
         Book delBook = bookStorage.get(id);
         if (delBook == null)

@@ -12,27 +12,37 @@ import java.util.Optional;
 
 public class BookService {
     private final BookRepository bookRepo;
-    private final InputValidation inputVal;
 
-    public BookService(BookRepository bookRepository, InputValidation inputVal) {
+    public BookService(BookRepository bookRepository) {
         this.bookRepo = bookRepository;
-        this.inputVal = inputVal;
     }
 
     // Validate book fields and throw an exception if any fails
+    // Remember: The String save with .trim()
     private void validateBook(Book book) {
         if (book == null)
             throw new InvalidBookException("No information has been entered");
-        if (inputVal.emptyText(book.getTitle()) || inputVal.emptyText(book.getIsbn())
-                || inputVal.emptyText(book.getAuthor()))
-            throw new InvalidBookException("Some fields are empty");
-        if (inputVal.priceNegative(book.getPrice()))
+        
+        if (InputValidation.emptyText(book.getTitle()) || book.getTitle().isBlank())
+            throw new InvalidBookException("Title of Book cannot be empty");
+        
+        if (InputValidation.emptyText(book.getAuthor()) || book.getAuthor().isBlank())
+            throw new InvalidBookException("Author of Book cannot be empty");
+        
+        if (InputValidation.emptyText(book.getIsbn()) || book.getIsbn().isBlank())
+            throw new InvalidBookException("ISBN of Book cannot be empty");
+        
+        if (InputValidation.priceNegative(book.getPrice()))
             throw new InvalidBookException("The price can't be negative");
-        if (inputVal.numNegative(book.getStock()))
+        
+        if (InputValidation.numNegative(book.getStock()))
             throw new InvalidBookException("The stock can't be negative");
+        
+        checkIsbnIsUnique(book.getIsbn().trim());
+
     }
 
-    // Find a book ID to check if it already exists
+    // Return the Book or throw BookNotFoundException
     public Book findById(Long id) {
         Optional<Book> searchBook = bookRepo.bookForId(id);
         return searchBook.orElseThrow(() -> new BookNotFoundException("Book with id: " + id + " wasn't found"));
@@ -41,12 +51,11 @@ public class BookService {
     public void checkIsbnIsUnique(String isbn) {
         Optional<Book> takeIsbn = bookRepo.bookForISBN(isbn);
         if (takeIsbn.isPresent())
-            throw new DuplicateIsbnException("The book with isbn: " + isbn + " already exist");
+            throw new DuplicateIsbnException("The book with isbn: " + isbn + " already exists");
     }
 
     public Book addBook(Book bookData) {
         validateBook(bookData);
-        checkIsbnIsUnique(bookData.getIsbn().trim());
         return bookRepo.addBook(bookData);
     }
 
@@ -56,7 +65,7 @@ public class BookService {
         bookRepo.deleteBook(id);
     }
 
-    // Restrieve a list of all saved books
+    // Retrieve a list of all saved books
     public List<Book> listBooks() {
         return bookRepo.showBooks();
     }

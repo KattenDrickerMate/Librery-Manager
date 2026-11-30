@@ -3,7 +3,7 @@ package uy.KatzeTrinktMate.util;
 import java.math.BigDecimal;
 
 public class InputValidation {
-    // Validations if a number is minuse that zero
+    // Validations if a number is less that zero
     public static boolean numNegative(Long n) {
         return n == null || Long.signum(n) == -1;
     }
@@ -13,12 +13,12 @@ public class InputValidation {
     }
 
     // Compare if the price of book is negative
-    public boolean priceNegative(BigDecimal p) {
+    public static boolean priceNegative(BigDecimal p) {
         return p == null || p.compareTo(BigDecimal.ZERO) < 0;
     }
 
     // Validations if a texts is empty or has spaces characters
-    public boolean emptyText(String text) {
+    public static boolean emptyText(String text) {
         return text == null || text.isBlank();
     }
 
