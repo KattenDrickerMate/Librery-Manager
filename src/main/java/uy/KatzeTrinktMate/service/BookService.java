@@ -20,7 +20,7 @@ public class BookService {
     }
 
     // Validate book fields and throw an exception if any fails
-    private void validateFails(Book book) {
+    private void validateBook(Book book) {
         if (book == null)
             throw new InvalidBookException("The Book can't be null");
         if (inputVal.emptyText(book.getTitle()) || inputVal.emptyText(book.getIsbn())
@@ -45,7 +45,12 @@ public class BookService {
     }
 
     public Book addBook(Book bookData){
-        validateFails(bookData);
+        if (bookData == null) 
+            throw new InvalidBookException("No information has benn entered");
+        if (bookData.getIsbn() == null || bookData.getIsbn() == "")
+            throw new InvalidBookException("Input an ISBN to add book");
+
+        validateBook(bookData);
         checkIsbnIsUnique(bookData.getIsbn().trim());
         bookRepo.addBook(bookData);
         return bookData;
