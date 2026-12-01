@@ -76,12 +76,16 @@ public class BookService {
         return bookRepo.showBooks();
     }
 
-    public Book adjustStock(Long id, Book bookStock){
-        int oldStock = findById(id).getStock();
-        int newStock = bookStock.getStock();
-        if (InputValidation.numNegative(newStock) || (newStock - oldStock) < 0) 
-            throw new InvalidBookException("Stock can't be negative");
+    //the value stock depends of menu(User choice the amount), if you choice reduce or add books
+    public Book adjustStock(Long id, int newStock){
+        Book bookStock = findById(id);
+        int oldStock = bookStock.getStock();
 
+        int totalStock = oldStock + newStock;
+        if (InputValidation.numNegative(totalStock)) {
+            throw new InvalidBookException("Stock can't be negative. The difference is " + totalStock);
+        }
+        // idk if should be implement this bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
     }
 }
