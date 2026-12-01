@@ -85,7 +85,8 @@ public class BookService {
         if (InputValidation.numNegative(totalStock)) {
             throw new InvalidBookException("Stock can't be negative. The difference is " + totalStock);
         }
-        // idk if should be implement this bookStock.setStock(totalStock);
+        // idk if should be implement this 
+        bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
     }
 }
