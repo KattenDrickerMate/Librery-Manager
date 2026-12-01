@@ -22,24 +22,21 @@ public class BookService {
     private void validateBook(Book book) {
         if (book == null)
             throw new InvalidBookException("No information has been entered");
-        
-        if (InputValidation.emptyText(book.getTitle()) || book.getTitle().isBlank())
+
+        if (InputValidation.emptyText(book.getTitle()))
             throw new InvalidBookException("Title of Book cannot be empty");
-        
-        if (InputValidation.emptyText(book.getAuthor()) || book.getAuthor().isBlank())
+
+        if (InputValidation.emptyText(book.getAuthor()))
             throw new InvalidBookException("Author of Book cannot be empty");
-        
-        if (InputValidation.emptyText(book.getIsbn()) || book.getIsbn().isBlank())
+
+        if (InputValidation.emptyText(book.getIsbn()))
             throw new InvalidBookException("ISBN of Book cannot be empty");
-        
+
         if (InputValidation.priceNegative(book.getPrice()))
             throw new InvalidBookException("The price can't be negative");
-        
+
         if (InputValidation.numNegative(book.getStock()))
             throw new InvalidBookException("The stock can't be negative");
-        
-        checkIsbnIsUnique(book.getIsbn().trim());
-
     }
 
     // Return the Book or throw BookNotFoundException
@@ -56,7 +53,16 @@ public class BookService {
 
     public Book addBook(Book bookData) {
         validateBook(bookData);
+        checkIsbnIsUnique(bookData.getIsbn().trim());
         return bookRepo.addBook(bookData);
+    }
+
+    public Book editBook(Long id, Book newBook) {
+        validateBook(newBook);
+        Book oldBook = findById(id);
+        if (!oldBook.getIsbn().trim().equalsIgnoreCase(newBook.getIsbn().trim()))
+            checkIsbnIsUnique(newBook.getIsbn().trim());
+        return bookRepo.editBook(id, newBook);
     }
 
     // Validate that the book exists using findById() before delete it

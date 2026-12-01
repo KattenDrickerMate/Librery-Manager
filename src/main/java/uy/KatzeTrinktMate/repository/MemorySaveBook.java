@@ -38,8 +38,7 @@ public class MemorySaveBook implements BookRepository {
 
         // We confirm that the id used is for the edited book
         editBook.setId(id);
-        bookStorage.put(id, editBook);
-
+        bookStorage.replace(id, editBook);
         return editBook;
     }
 
