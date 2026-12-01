@@ -55,7 +55,7 @@ public class BookService {
         validateBook(bookData);
         checkIsbnIsUnique(bookData.getIsbn().trim());
         return bookRepo.addBook(bookData);
-    }
+    }   
 
     public Book editBook(Long id, Book newBook) {
         validateBook(newBook);
@@ -76,4 +76,12 @@ public class BookService {
         return bookRepo.showBooks();
     }
 
+    public Book adjustStock(Long id, Book bookStock){
+        int oldStock = findById(id).getStock();
+        int newStock = bookStock.getStock();
+        if (InputValidation.numNegative(newStock) || (newStock - oldStock) < 0) 
+            throw new InvalidBookException("Stock can't be negative");
+
+        return bookRepo.editBook(id, bookStock);
+    }
 }
