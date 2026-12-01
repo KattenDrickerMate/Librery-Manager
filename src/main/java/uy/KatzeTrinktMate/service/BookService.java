@@ -77,11 +77,14 @@ public class BookService {
     }
 
     //the value stock depends of menu(User choice the amount), if you choice reduce or add books
-    public Book adjustStock(Long id, int newStock){
+    public Book adjustStock(Long id, int quantity){
         Book bookStock = findById(id);
         int oldStock = bookStock.getStock();
 
-        int totalStock = oldStock + newStock;
+        if (quantity == 0){
+            return bookStock;
+        }
+        int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
             throw new InvalidBookException("Stock can't be negative. The difference is " + totalStock);
         }
