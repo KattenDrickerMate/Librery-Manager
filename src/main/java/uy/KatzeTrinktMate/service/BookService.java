@@ -45,7 +45,7 @@ public class BookService {
         return searchBook.orElseThrow(() -> new BookNotFoundException("Book with id: " + id + " wasn't found"));
     }
 
-    public void checkIsbnIsUnique(String isbn) {
+    private void checkIsbnIsUnique(String isbn) {
         Optional<Book> takeIsbn = bookRepo.bookForISBN(isbn);
         if (takeIsbn.isPresent())
             throw new DuplicateIsbnException("The book with isbn: " + isbn + " already exists");
@@ -86,9 +86,8 @@ public class BookService {
         }
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Stock can't be negative. The difference is " + totalStock);
+            throw new InvalidBookException("Not enough stock: available 0, requested " + totalStock);
         }
-        // idk if should be implement this 
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
     }
