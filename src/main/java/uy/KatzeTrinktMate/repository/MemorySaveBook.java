@@ -50,7 +50,7 @@ public class MemorySaveBook implements BookRepository {
     @Override
     public List<Book> bookForAuthor(String author) {
         List<Book> authors = new ArrayList<>();
-        if (author == null || author.isBlank())
+        if (InputValidation.emptyText(author))
             throw new IllegalArgumentException("Search author of book can't be empty");
         for (Book temBook : bookStorage.values()) {
             if (temBook.getAuthor().toLowerCase().contains(author.trim().toLowerCase()))
@@ -78,7 +78,7 @@ public class MemorySaveBook implements BookRepository {
     @Override
     public List<Book> bookForTitle(String title) {
         List<Book> titleBooks = new ArrayList<>();
-        if (title == null || title.isBlank())
+        if (InputValidation.emptyText(title))
             throw new IllegalArgumentException("Search text of book can't be empty");
         for (Book tempBook : bookStorage.values()) {
             if (tempBook.getTitle().toLowerCase().contains(title.trim().toLowerCase()))

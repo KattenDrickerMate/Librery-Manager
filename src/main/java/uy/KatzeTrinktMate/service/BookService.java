@@ -7,6 +7,7 @@ import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
 import uy.KatzeTrinktMate.util.InputValidation;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -76,10 +77,12 @@ public class BookService {
         return bookRepo.showBooks();
     }
 
-    public Book seachBooks (String text){
-        if (InputValidation.emptyText(text)) {
-            throw new IllegalArgumentException("The text can't be empty");
-        }
+    public List<Book> seachBooks (String text){
+        List<Book> listOfBooks = new ArrayList<>();
+        if (InputValidation.emptyText(text))
+            throw new BookNotFoundException("The text can't be empty");
+        bookRepo.bookForAuthor(text);
+        bookRepo.bookForTitle(text);
         return null;
     }
 
