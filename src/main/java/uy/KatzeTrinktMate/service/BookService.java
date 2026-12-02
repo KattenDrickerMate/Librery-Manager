@@ -76,6 +76,13 @@ public class BookService {
         return bookRepo.showBooks();
     }
 
+    public Book seachBooks (String text){
+        if (InputValidation.emptyText(text)) {
+            throw new IllegalArgumentException("The text can't be empty");
+        }
+        return null;
+    }
+
     //the value stock depends of menu(User choice the amount), if you choice reduce or add books
     public Book adjustStock(Long id, int quantity){
         Book bookStock = findById(id);
