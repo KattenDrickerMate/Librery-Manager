@@ -19,7 +19,12 @@ public class InputValidation {
 
     // Validations if a texts is empty or has spaces characters
     public static boolean emptyText(String text) {
-        return text == null || text.isBlank();
+        return (text == null || text.isBlank()) ? false : true;
     }
+
+    //Pregunta, es mejor hacer esto que comprobar en si si esta bien o mejor lo dejo como esta?
+    // public static String checkText(String text) {
+    // return (text == null || text.isBlank()) ? null : text.trim().toLowerCase();
+    // }
 
 }

@@ -8,8 +8,11 @@ import uy.KatzeTrinktMate.repository.BookRepository;
 import uy.KatzeTrinktMate.util.InputValidation;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class BookService {
     private final BookRepository bookRepo;
@@ -56,7 +59,7 @@ public class BookService {
         validateBook(bookData);
         checkIsbnIsUnique(bookData.getIsbn().trim());
         return bookRepo.addBook(bookData);
-    }   
+    }
 
     public Book editBook(Long id, Book newBook) {
         validateBook(newBook);
@@ -77,21 +80,27 @@ public class BookService {
         return bookRepo.showBooks();
     }
 
-    public List<Book> seachBooks (String text){
-        List<Book> listOfBooks = new ArrayList<>();
+    public Set<Book> searchOfBooks(String text) {
+        Set<Book> resultToSearch = new LinkedHashSet<>();
+        
         if (InputValidation.emptyText(text))
-            throw new BookNotFoundException("The text can't be empty");
-        bookRepo.bookForAuthor(text);
-        bookRepo.bookForTitle(text);
-        return null;
+            return resultToSearch;
+
+        List<Book> bookByAuthors = bookRepo.bookForAuthor(text);
+        List<Book> bookByTitles = bookRepo.bookForTitle(text);
+        
+        resultToSearch.addAll(bookByAuthors);
+        resultToSearch.addAll(bookByTitles);
+        return resultToSearch;
     }
 
-    //the value stock depends of menu(User choice the amount), if you choice reduce or add books
-    public Book adjustStock(Long id, int quantity){
+    // the value stock depends of menu(User choice the amount), if you choice reduce
+    // or add books
+    public Book adjustStock(Long id, int quantity) {
         Book bookStock = findById(id);
         int oldStock = bookStock.getStock();
 
-        if (quantity == 0){
+        if (quantity == 0) {
             return bookStock;
         }
         int totalStock = oldStock + quantity;

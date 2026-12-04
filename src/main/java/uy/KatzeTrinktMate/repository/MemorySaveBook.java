@@ -53,7 +53,7 @@ public class MemorySaveBook implements BookRepository {
         if (InputValidation.emptyText(author))
             throw new IllegalArgumentException("Search author of book can't be empty");
         for (Book temBook : bookStorage.values()) {
-            if (temBook.getAuthor().toLowerCase().contains(author.trim().toLowerCase()))
+            if (temBook.getAuthor().trim().toLowerCase().contains(author.trim().toLowerCase()))
                 authors.add(temBook);
         }
         return authors;
@@ -81,7 +81,7 @@ public class MemorySaveBook implements BookRepository {
         if (InputValidation.emptyText(title))
             throw new IllegalArgumentException("Search text of book can't be empty");
         for (Book tempBook : bookStorage.values()) {
-            if (tempBook.getTitle().toLowerCase().contains(title.trim().toLowerCase()))
+            if (tempBook.getTitle().trim().toLowerCase().contains(title.trim().toLowerCase()))
                 titleBooks.add(tempBook);
         }
         return titleBooks;
