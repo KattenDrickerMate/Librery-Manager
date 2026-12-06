@@ -7,8 +7,6 @@ import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
 import uy.KatzeTrinktMate.util.InputValidation;
 
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
@@ -105,7 +103,7 @@ public class BookService {
         }
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Not enough stock: available 0, requested " + totalStock);
+            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + totalStock);
         }
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);

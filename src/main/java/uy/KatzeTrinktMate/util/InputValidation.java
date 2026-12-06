@@ -22,9 +22,6 @@ public class InputValidation {
         return text == null || text.isBlank();
     }
 
-    //Pregunta, es mejor hacer esto que comprobar en si si esta bien o mejor lo dejo como esta?
-    // public static String checkText(String text) {
-    // return (text == null || text.isBlank()) ? null : text.trim().toLowerCase();
-    // }
+    
 
 }
