@@ -3,6 +3,8 @@ package uy.KatzeTrinktMate;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
+import javax.swing.text.html.parser.DTD;
+
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.BookRepository;
 import uy.KatzeTrinktMate.repository.MemorySaveBook;
@@ -24,31 +26,33 @@ public class Main {
         BookService service = new BookService(saveBook);
         Book book1 = new Book(1L, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000"));
         Book book2 = new Book(2L, "21312", "El Gato con botas", "Antonio Banderas", 1992, 21, new BigDecimal("300"));
-        boolean state = true;
-
-        service.addBook(book1);
-        service.listBooks();
-        while (state) {
+        menu: while (true) {
             try {
 
                 int choice = Integer.parseInt(menu.start(in));
 
                 switch (choice) {
                     case 1:
-                        if(service.listBooks() == null) System.out.println("There is not books :P");
-                        for (Book allBooks: service.listBooks()) {
+                        if (service.listBooks().isEmpty())
+                            System.out.println("There not are books :P");
+                        for (Book allBooks : service.listBooks()) {
                             System.out.println(allBooks);
                         }
-                    
                         break;
                     case 2:
-                        service.addBook(book1);
-                        System.out.println("Book added :3");
+                        menu.AddNewBook();
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                    case 6:
                         break;
                     case 7:
                         System.out.println("Well, Good bye :D");
-                        state = false;
-                        break;
+                        break menu;
                     default:
                         System.out.println("Invalid options");
                         break;
