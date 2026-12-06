@@ -12,7 +12,7 @@ import uy.KatzeTrinktMate.util.InputValidation;
 
 public class MemorySaveBook implements BookRepository {
     private final Map<Long, Book> bookStorage = new HashMap<>();
-    private Long nextId = 1L;
+    private Long nextId = 0L;
 
     @Override
     public Book addBook(Book newBook) {
