@@ -3,17 +3,16 @@ package uy.KatzeTrinktMate.ui;
 import java.util.Scanner;
 
 import uy.KatzeTrinktMate.model.Book;
-import uy.KatzeTrinktMate.repository.MemorySaveBook;
-import uy.KatzeTrinktMate.Main;
 import uy.KatzeTrinktMate.service.BookService;
 
 public class ConsoleMenu {
-    Main menu = new Main();
-    BookService service = new BookService(new MemorySaveBook());
+    private final BookService service;
+    public ConsoleMenu (BookService service){
+        this.service = service;
+    }
 
     public void showMenu() {
         Scanner in = new Scanner(System.in);
-
         menu: while (true) {
         System.out.println("Hello User. Choice your option:");
         System.out.println("1)Show all books");
@@ -23,10 +22,9 @@ public class ConsoleMenu {
         System.out.println("5)Search Book");
         System.out.println("6)Adjust stock");
         System.out.println("7)Exit");
-        String choice = in.nextLine();
-
+        String opt = in.nextLine();
         
-            switch (choice) {
+            switch (opt) {
                 case "1":
                     if (service.listBooks().isEmpty())
                         System.out.println("There not are books :P");
