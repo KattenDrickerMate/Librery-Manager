@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
+import uy.KatzeTrinktMate.exception.InvalidBookException;
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.util.InputValidation;
 
@@ -30,7 +31,7 @@ public class MemorySaveBook implements BookRepository {
         if (InputValidation.numNegative(id))
             throw new IllegalArgumentException("Invalid book ID");
         if (editBook == null)
-            throw new NullPointerException("Book data can't be null");
+            throw new InvalidBookException("Book data can't be null");
 
         Book oldBook = bookStorage.get(id);
         if (oldBook == null)
