@@ -1,7 +1,6 @@
 package uy.KatzeTrinktMate;
 
 import java.math.BigDecimal;
-import java.util.Scanner;
 
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.repository.MemorySaveBook;
