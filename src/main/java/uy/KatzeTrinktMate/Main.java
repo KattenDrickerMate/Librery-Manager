@@ -3,10 +3,7 @@ package uy.KatzeTrinktMate;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
-import javax.swing.text.html.parser.DTD;
-
 import uy.KatzeTrinktMate.model.Book;
-import uy.KatzeTrinktMate.repository.BookRepository;
 import uy.KatzeTrinktMate.repository.MemorySaveBook;
 import uy.KatzeTrinktMate.service.BookService;
 import uy.KatzeTrinktMate.ui.ConsoleMenu;
