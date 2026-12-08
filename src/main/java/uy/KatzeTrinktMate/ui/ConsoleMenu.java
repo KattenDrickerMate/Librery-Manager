@@ -1,9 +1,8 @@
 package uy.KatzeTrinktMate.ui;
 import java.util.Scanner;
 
-import uy.KatzeTrinktMate.Main;
+
 import uy.KatzeTrinktMate.model.Book;
-import uy.KatzeTrinktMate.service.BookService;
 
 public class ConsoleMenu {
     public String start(Scanner sc){

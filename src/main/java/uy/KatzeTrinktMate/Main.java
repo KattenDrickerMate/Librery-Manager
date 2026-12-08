@@ -24,8 +24,11 @@ public class Main {
         ConsoleMenu menu = new ConsoleMenu();
         MemorySaveBook saveBook = new MemorySaveBook();
         BookService service = new BookService(saveBook);
-        Book book1 = new Book(1L, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000"));
-        Book book2 = new Book(2L, "21312", "El Gato con botas", "Antonio Banderas", 1992, 21, new BigDecimal("300"));
+
+        //Por ahora muestra solo el toString() pero despues mostrara un mejor mensaje (o esa es la idea sino se deja asi :P) 
+        service.addBook(new Book(1L, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
+        service.addBook(new Book(2L, "21312", "El Gato con botas", "Antonio Banderas", 1992, 21, new BigDecimal("300")));
+        
         menu: while (true) {
             try {
 
