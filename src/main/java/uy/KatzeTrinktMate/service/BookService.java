@@ -97,13 +97,12 @@ public class BookService {
     public Book adjustStock(Long id, int quantity) {
         Book bookStock = findById(id);
         int oldStock = bookStock.getStock();
-
         if (quantity == 0) {
             return bookStock;
         }
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + totalStock);
+            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + (oldStock - quantity));
         }
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
