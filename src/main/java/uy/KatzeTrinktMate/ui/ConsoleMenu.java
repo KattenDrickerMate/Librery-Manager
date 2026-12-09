@@ -93,6 +93,7 @@ public class ConsoleMenu {
         }
     }
 
+    //This is maybe a prototype, because the method does't validate $ or ',' 
     private static boolean isAPrice(String textPrice) {
         if (textPrice == null || textPrice.isBlank())
             return false;
