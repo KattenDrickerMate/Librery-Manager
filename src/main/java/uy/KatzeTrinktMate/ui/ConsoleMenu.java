@@ -6,6 +6,7 @@ import java.util.Scanner;
 import uy.KatzeTrinktMate.exception.*;
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.service.BookService;
+import uy.KatzeTrinktMate.util.InputValidation;
 
 public class ConsoleMenu {
     private final BookService service;
@@ -65,23 +66,36 @@ public class ConsoleMenu {
     }
 
     private Book addNewBook(Scanner sc) {
+        System.out.println("Well, let's go to make the book :D");
         while (true) {
-            
+            System.out.println("\nFirst, What is the name of book?");
+            String nameBook = sc.nextLine();
+            if (InputValidation.emptyText(nameBook)) {
+                System.out.println("Please, enter a name of a book. Can't be null");
+                continue;
+            }
+            //There here validatidation if the all data is completed (in process)
+            // if(service.addBook(libro en proceso) != null) break;
+            break;
+        }
+
         return null;
+    }
+
+    private static boolean isANumber(String n) {
+        if (n == null || n.isBlank())
+            return false;
+        try {
+            int num = Integer.parseInt(n.trim());
+            return num >= 0;
+        } catch (NumberFormatException e) {
+            return false;
         }
     }
 
-    private static boolean isANumber(String n){
-        if (n == null || n.isBlank()) return false;
-        try {
-            int num = Integer.parseInt(n.trim());
-            return num >=0;            
-        } catch (NumberFormatException e) {
+    private static boolean isAPrice(String textPrice) {
+        if (textPrice == null || textPrice.isBlank())
             return false;
-        } 
-    }
-    private  static boolean isAPrice(String textPrice){
-        if (textPrice == null || textPrice.isBlank()) return false;
         try {
             BigDecimal price = new BigDecimal(textPrice.trim());
             return price.compareTo(BigDecimal.ZERO) > -1;
