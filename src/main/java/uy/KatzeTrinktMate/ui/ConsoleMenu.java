@@ -15,8 +15,8 @@ public class ConsoleMenu {
 
     public void showMenu() {
         Scanner in = new Scanner(System.in);
-        try {
-            menu: while (true) {
+        menu: while (true) {
+            try {
                 System.out.println("Hello User. Choice your option:");
                 System.out.println("1)Show all books");
                 System.out.println("2)Add book");
@@ -53,9 +53,11 @@ public class ConsoleMenu {
                         System.out.println("Please type a number from 1 to 7\n");
                         break;
                 }
+
+            } catch (IllegalArgumentException | BookNotFoundException | DuplicateIsbnException
+                    | InvalidBookException e) {
+                System.out.println("There is a error ->" + e.getMessage());
             }
-        } catch ( IllegalArgumentException | BookNotFoundException | DuplicateIsbnException | InvalidBookException e) {
-            System.out.println("There is a error ->" + e.getMessage());
         }
         in.close();
 

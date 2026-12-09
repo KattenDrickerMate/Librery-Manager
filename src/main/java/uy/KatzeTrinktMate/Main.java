@@ -13,11 +13,13 @@ public class Main {
     public static void main(String[] args) {
         BookService service = new BookService(new MemorySaveBook());
         ConsoleMenu consoleMenu = new ConsoleMenu(service);
-        consoleMenu.showMenu();
 
         //Por ahora muestra solo el toString() pero despues mostrara un mejor mensaje (o esa es la idea sino se deja asi :P) 
         service.addBook(new Book(1L, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
         service.addBook(new Book(2L, "21312", "El Gato con botas", "Antonio Banderas", 1992, 21, new BigDecimal("300")));
+        
+        consoleMenu.showMenu();
+
         
     }
 }
