@@ -74,7 +74,7 @@ public class ConsoleMenu {
                 System.out.println("Please, enter a name of a book. Can't be null");
                 continue;
             }
-            //There here validatidation if the all data is completed (in process)
+            // There here validatidation if the all data is completed (in process)
             // if(service.addBook(libro en proceso) != null) break;
             break;
         }
@@ -82,26 +82,23 @@ public class ConsoleMenu {
         return null;
     }
 
-    private static boolean isANumber(String n) {
-        if (n == null || n.isBlank())
-            return false;
-        try {
-            int num = Integer.parseInt(n.trim());
-            return num >= 0;
-        } catch (NumberFormatException e) {
-            return false;
-        }
+    private static int parseValidNumber(String n) {
+        if (InputValidation.emptyText(n))// es true si esta vacio (iguala a null o usa isBlank)
+            throw new IllegalArgumentException("Can't be blank");
+        int num = Integer.parseInt(n.trim());
+        if (InputValidation.numNegative(num))// es true si el valor es negativo
+            throw new IllegalArgumentException("Data cannot be negative");
+        return num;
     }
 
-    //This is maybe a prototype, because the method does't validate $ or ',' 
-    private static boolean isAPrice(String textPrice) {
-        if (textPrice == null || textPrice.isBlank())
-            return false;
-        try {
-            BigDecimal price = new BigDecimal(textPrice.trim());
-            return price.compareTo(BigDecimal.ZERO) > -1;
-        } catch (NumberFormatException e) {
-            return false;
+    // This is maybe a prototype, because the method does't validate $ or ','
+    private static BigDecimal parsePrice(String textPrice) {
+        if (InputValidation.emptyText(textPrice))
+            throw new IllegalArgumentException("The price cannot be blank");
+        BigDecimal price = new BigDecimal(textPrice.trim());
+        if (InputValidation.priceNegative(price)) {
+            throw new IllegalArgumentException("The price cannot be negative");
         }
+        return price;
     }
 }
