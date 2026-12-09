@@ -1,5 +1,6 @@
 package uy.KatzeTrinktMate.ui;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 import uy.KatzeTrinktMate.exception.*;
@@ -36,7 +37,7 @@ public class ConsoleMenu {
                         }
                         break;
                     case "2":
-                        addNewBook();
+                        addNewBook(in);
                         break;
                     case "3":
                         break;
@@ -63,7 +64,29 @@ public class ConsoleMenu {
 
     }
 
-    private Book addNewBook() {
+    private Book addNewBook(Scanner sc) {
+        while (true) {
+            
         return null;
+        }
+    }
+
+    private static boolean isANumber(String n){
+        if (n == null || n.isBlank()) return false;
+        try {
+            int num = Integer.parseInt(n.trim());
+            return num >=0;            
+        } catch (NumberFormatException e) {
+            return false;
+        } 
+    }
+    private  static boolean isAPrice(String textPrice){
+        if (textPrice == null || textPrice.isBlank()) return false;
+        try {
+            BigDecimal price = new BigDecimal(textPrice.trim());
+            return price.compareTo(BigDecimal.ZERO) > -1;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
