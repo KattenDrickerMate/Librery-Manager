@@ -1,6 +1,7 @@
 package uy.KatzeTrinktMate.ui;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Scanner;
 
 import uy.KatzeTrinktMate.exception.*;
@@ -17,9 +18,10 @@ public class ConsoleMenu {
 
     public void showMenu() {
         Scanner in = new Scanner(System.in);
+        System.out.println("\nHello User");
         menu: while (true) {
             try {
-                System.out.println("Hello User. Choice your option:");
+                System.out.println("Choice your option:");
                 System.out.println("1)Show all books");
                 System.out.println("2)Add book");
                 System.out.println("3)Edit book");
@@ -66,41 +68,56 @@ public class ConsoleMenu {
     }
 
     private void addNewBook(Scanner sc) {
-        System.out.println("Well, let's go to make the book :D");
-        validateText(sc, "First, What is the name of book?", "Please, enter a name of a book. Can't be null");
-        parseValidNumber(sc, null, null);
+        System.out.println("Well, let's go to make the book :D\nIf you exit, write exit0");
+        try {
+            // we validation the data's book with methods have as parametrs the Scanner and
+            // a prompt
+            validateText(sc, "First, What is the name of book?");
+            parseValidNumber(sc, "Now write the year of book");
+        } catch (Exception e) {
+            System.out.println("Registration was canceled by user");
+        }
+
         // There here validatidation if the all data is completed (in process)
         // if(service.addBook(libro en proceso) != null) break;
     }
 
-    private static String validateText(Scanner sc, String prompt, String errorMessage) {
+    // done
+    private static String validateText(Scanner sc, String prompt) {
         System.out.println(prompt);
-        String nameBook = sc.nextLine();
-        while (InputValidation.emptyText(nameBook)) {
-            System.out.println(errorMessage);
-            nameBook = sc.nextLine();
+        while (true) {
+            String nameBook = sc.nextLine();
+            if (nameBook.trim().toLowerCase().equals("exit0"))
+                throw new OperationCanceled("");
+            if (InputValidation.emptyText(nameBook)) {
+                System.out.println("Please, enter a name of a book. Can't be null");
+                continue;
+            }
+            return nameBook.trim();
         }
-        return nameBook.trim();
     }
 
-    private static int parseValidNumber(Scanner sc, String numberText, String prompt) {
+    // done
+    private static int parseValidNumber(Scanner sc, String prompt) {
         while (true) {
+            System.out.println(prompt);
+            String numberText = sc.nextLine();
+            if (numberText.trim().toLowerCase().equals("exit0"))
+                throw new OperationCanceled("");
+
             if (InputValidation.emptyText(numberText)) {
                 System.out.println("Can't be blank. Please, write a number valid");
-                numberText = sc.nextLine();
                 continue;
             }
             int num = 0;
             try {
                 num = Integer.parseInt(numberText.trim());
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 System.out.println("You input a invalid number\n" + prompt);
-                numberText = sc.nextLine();
                 continue;
             }
             if (InputValidation.numNegative(num)) {// es true si el valor es negativo
                 System.out.println("Data cannot be negative.\n" + prompt);
-                numberText = sc.nextLine();
                 continue;
             }
             return num;
@@ -108,14 +125,33 @@ public class ConsoleMenu {
     }
 
     // This is maybe a prototype, because the method does't validate $ or ','
-    private static BigDecimal parsePrice(Scanner sc, String textPrice) {
-        if (InputValidation.emptyText(textPrice)) {
-            throw new IllegalArgumentException("The price cannot be blank");
+    private static BigDecimal parsePrice(Scanner sc, String promptPrice) {
+        System.out.println(promptPrice);
+        String textPrice = sc.nextLine();
+
+        while (true) {
+            if (textPrice.trim().toLowerCase().equals("exit0"))
+                throw new OperationCanceled("Registration was canceled by user");
+
+            if (InputValidation.emptyText(textPrice)) {
+                System.out.println("The price cannot be blank");
+                textPrice = sc.nextLine();
+                continue;
+            }
+            BigDecimal price = null;
+            try {
+                price = new BigDecimal(textPrice.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input price. Write only number price\n" + promptPrice);
+                textPrice = sc.nextLine();
+                continue;
+            }
+            if (InputValidation.priceNegative(price)) {
+                System.out.println("The price cannot be negative");
+                textPrice = sc.nextLine();
+                continue;
+            }
+            return price.setScale(2, RoundingMode.HALF_UP);
         }
-        BigDecimal price = new BigDecimal(textPrice.trim());
-        if (InputValidation.priceNegative(price)) {
-            throw new IllegalArgumentException("The price cannot be negative");
-        }
-        return price;
     }
 }
