@@ -34,7 +34,7 @@ public class ConsoleMenu {
                 switch (opt) {
                     case "1":
                         if (service.listBooks().isEmpty())
-                            System.out.println("There not are books :P");
+                            System.out.println("There not are books :P\n");
                         for (Book allBooks : service.listBooks()) {
                             System.out.println(allBooks);
                         }
@@ -51,7 +51,7 @@ public class ConsoleMenu {
                     case "6":
                         break;
                     case "7", "exit":
-                        System.out.println("Well, Good bye :D");
+                        System.out.println("\nWell, Good bye :D");
                         break menu;
                     default:
                         System.out.println("Please type a number from 1 to 7\n");
@@ -76,12 +76,12 @@ public class ConsoleMenu {
             String booksAuthor = validateText(sc, "Enter the name of the book's author: ");
             int yearBook = parseValidNumber(sc, "Enter the year of book: ");
             int stockBook = parseValidNumber(sc, "Enter the stock for '" + nameBook + "' (or 0 if out of stock): ");
-            BigDecimal priceBook = parsePrice(sc, "Finally, enter the price (numbers only)");
+            BigDecimal priceBook = parsePrice(sc, "Finally, enter the price (numbers only): ");
 
             service.addBook(new Book(null, isbnBook, nameBook, booksAuthor, yearBook, stockBook, priceBook));
-            System.out.println("The book " + nameBook + "is was added :D");
+            System.out.println("The book " + nameBook + "is was added :D\n");
         } catch (Exception e) {
-            System.out.println("Registration was canceled by user");
+            System.out.println("Registration was canceled by user\n");
         }
     }
 
