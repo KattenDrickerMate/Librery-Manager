@@ -2,6 +2,7 @@ package uy.KatzeTrinktMate.ui;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import uy.KatzeTrinktMate.exception.*;
@@ -45,6 +46,7 @@ public class ConsoleMenu {
                     case "3":
                         break;
                     case "4":
+                        deleteABook(in);
                         break;
                     case "5":
                         break;
@@ -66,7 +68,7 @@ public class ConsoleMenu {
         in.close();
 
     }
-
+    //done
     private void addNewBook(Scanner sc) {
         System.out.println("Well, let's go to make the book :D\nIf you exit, write exit0");
         try {
@@ -83,6 +85,16 @@ public class ConsoleMenu {
         } catch (OperationCanceledException | IllegalArgumentException | BookNotFoundException | DuplicateIsbnException
                     | InvalidBookException e) {
             System.out.println("Registration was canceled by user\n");
+        }
+    }
+
+    private void deleteABook(Scanner in){
+        try {
+            System.out.println("What's book do you want to delete?\n type the name's book or the author's book");
+            String bookSearch = in.nextLine();
+            service.searchOfBooks(bookSearch);
+        } catch (BookNotFoundException | IllegalArgumentException |NoSuchElementException e) {
+            System.out.println();
         }
     }
 
