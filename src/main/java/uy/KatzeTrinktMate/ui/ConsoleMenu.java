@@ -127,9 +127,8 @@ public class ConsoleMenu {
     // This is maybe a prototype, because the method does't validate $ or ','
     private static BigDecimal parsePrice(Scanner sc, String promptPrice) {
         System.out.println(promptPrice);
-        String textPrice = sc.nextLine();
-
         while (true) {
+            String textPrice = sc.nextLine();
             if (textPrice.trim().toLowerCase().equals("exit0"))
                 throw new OperationCanceled("Registration was canceled by user");
 
@@ -143,12 +142,10 @@ public class ConsoleMenu {
                 price = new BigDecimal(textPrice.trim());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input price. Write only number price\n" + promptPrice);
-                textPrice = sc.nextLine();
                 continue;
             }
             if (InputValidation.priceNegative(price)) {
                 System.out.println("The price cannot be negative");
-                textPrice = sc.nextLine();
                 continue;
             }
             return price.setScale(2, RoundingMode.HALF_UP);
