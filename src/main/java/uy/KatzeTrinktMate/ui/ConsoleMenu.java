@@ -72,15 +72,16 @@ public class ConsoleMenu {
         try {
             // we validation the data's book with methods have as parametrs the Scanner and prompt
             String nameBook = validateText(sc, "First, What is the name of book?");
-            String isbnBook = validateText(sc, "Enter the IBSN of book: ");
+            String isbnBook = validateText(sc, "Enter the ISBN of book: ");
             String booksAuthor = validateText(sc, "Enter the name of the book's author: ");
             int yearBook = parseValidNumber(sc, "Enter the year of book: ");
             int stockBook = parseValidNumber(sc, "Enter the stock for '" + nameBook + "' (or 0 if out of stock): ");
             BigDecimal priceBook = parsePrice(sc, "Finally, enter the price (numbers only): ");
 
             service.addBook(new Book(null, isbnBook, nameBook, booksAuthor, yearBook, stockBook, priceBook));
-            System.out.println("The book " + nameBook + "is was added :D\n");
-        } catch (Exception e) {
+            System.out.println("The book " + nameBook + " is was added :D\n");
+        } catch (OperationCanceledException | IllegalArgumentException | BookNotFoundException | DuplicateIsbnException
+                    | InvalidBookException e) {
             System.out.println("Registration was canceled by user\n");
         }
     }
@@ -91,7 +92,7 @@ public class ConsoleMenu {
         while (true) {
             String nameBook = sc.nextLine();
             if (nameBook.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceled("");
+                throw new OperationCanceledException("");
             if (InputValidation.emptyText(nameBook)) {
                 System.out.println("Please, enter a name of a book. Can't be null");
                 continue;
@@ -106,7 +107,7 @@ public class ConsoleMenu {
             System.out.print(prompt);
             String numberText = sc.nextLine();
             if (numberText.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceled("");
+                throw new OperationCanceledException("");
 
             if (InputValidation.emptyText(numberText)) {
                 System.out.println("Can't be blank. Please, write a number valid");
@@ -133,11 +134,10 @@ public class ConsoleMenu {
         while (true) {
             String textPrice = sc.nextLine();
             if (textPrice.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceled("Registration was canceled by user");
+                throw new OperationCanceledException("Registration was canceled by user");
 
             if (InputValidation.emptyText(textPrice)) {
                 System.out.println("The price cannot be blank");
-                textPrice = sc.nextLine();
                 continue;
             }
             BigDecimal price = null;
