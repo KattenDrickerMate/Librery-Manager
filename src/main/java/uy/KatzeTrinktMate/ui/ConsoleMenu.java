@@ -70,21 +70,24 @@ public class ConsoleMenu {
     private void addNewBook(Scanner sc) {
         System.out.println("Well, let's go to make the book :D\nIf you exit, write exit0");
         try {
-            // we validation the data's book with methods have as parametrs the Scanner and
-            // a prompt
-            validateText(sc, "First, What is the name of book?");
-            parseValidNumber(sc, "Now write the year of book");
+            // we validation the data's book with methods have as parametrs the Scanner and prompt
+            String nameBook = validateText(sc, "First, What is the name of book?");
+            String isbnBook = validateText(sc, "Enter the IBSN of book: ");
+            String booksAuthor = validateText(sc, "Enter the name of the book's author: ");
+            int yearBook = parseValidNumber(sc, "Enter the year of book: ");
+            int stockBook = parseValidNumber(sc, "Enter the stock for '" + nameBook + "' (or 0 if out of stock): ");
+            BigDecimal priceBook = parsePrice(sc, "Finally, enter the price (numbers only)");
+
+            service.addBook(new Book(null, isbnBook, nameBook, booksAuthor, yearBook, stockBook, priceBook));
+            System.out.println("The book " + nameBook + "is was added :D");
         } catch (Exception e) {
             System.out.println("Registration was canceled by user");
         }
-
-        // There here validatidation if the all data is completed (in process)
-        // if(service.addBook(libro en proceso) != null) break;
     }
 
     // done
     private static String validateText(Scanner sc, String prompt) {
-        System.out.println(prompt);
+        System.out.print(prompt);
         while (true) {
             String nameBook = sc.nextLine();
             if (nameBook.trim().toLowerCase().equals("exit0"))
@@ -100,7 +103,7 @@ public class ConsoleMenu {
     // done
     private static int parseValidNumber(Scanner sc, String prompt) {
         while (true) {
-            System.out.println(prompt);
+            System.out.print(prompt);
             String numberText = sc.nextLine();
             if (numberText.trim().toLowerCase().equals("exit0"))
                 throw new OperationCanceled("");
@@ -126,7 +129,7 @@ public class ConsoleMenu {
 
     // This is maybe a prototype, because the method does't validate $ or ','
     private static BigDecimal parsePrice(Scanner sc, String promptPrice) {
-        System.out.println(promptPrice);
+        System.out.print(promptPrice);
         while (true) {
             String textPrice = sc.nextLine();
             if (textPrice.trim().toLowerCase().equals("exit0"))
