@@ -27,7 +27,7 @@ public class ConsoleMenu {
                 System.out.println("5)Search Book");
                 System.out.println("6)Adjust stock");
                 System.out.println("7)Exit");
-                String opt = in.nextLine();
+                String opt = in.nextLine().trim().toLowerCase();
 
                 switch (opt) {
                     case "1":
@@ -48,7 +48,7 @@ public class ConsoleMenu {
                         break;
                     case "6":
                         break;
-                    case "7":
+                    case "7", "exit":
                         System.out.println("Well, Good bye :D");
                         break menu;
                     default:
@@ -65,36 +65,53 @@ public class ConsoleMenu {
 
     }
 
-    private Book addNewBook(Scanner sc) {
+    private void addNewBook(Scanner sc) {
         System.out.println("Well, let's go to make the book :D");
-        while (true) {
-            System.out.println("\nFirst, What is the name of book?");
-            String nameBook = sc.nextLine();
-            if (InputValidation.emptyText(nameBook)) {
-                System.out.println("Please, enter a name of a book. Can't be null");
-                continue;
-            }
-            // There here validatidation if the all data is completed (in process)
-            // if(service.addBook(libro en proceso) != null) break;
-            break;
-        }
-
-        return null;
+        validateText(sc, "First, What is the name of book?", "Please, enter a name of a book. Can't be null");
+        parseValidNumber(sc, null, null);
+        // There here validatidation if the all data is completed (in process)
+        // if(service.addBook(libro en proceso) != null) break;
     }
 
-    private static int parseValidNumber(String n) {
-        if (InputValidation.emptyText(n))// es true si esta vacio (iguala a null o usa isBlank)
-            throw new IllegalArgumentException("Can't be blank");
-        int num = Integer.parseInt(n.trim());
-        if (InputValidation.numNegative(num))// es true si el valor es negativo
-            throw new IllegalArgumentException("Data cannot be negative");
-        return num;
+    private static String validateText(Scanner sc, String prompt, String errorMessage) {
+        System.out.println(prompt);
+        String nameBook = sc.nextLine();
+        while (InputValidation.emptyText(nameBook)) {
+            System.out.println(errorMessage);
+            nameBook = sc.nextLine();
+        }
+        return nameBook.trim();
+    }
+
+    private static int parseValidNumber(Scanner sc, String numberText, String prompt) {
+        while (true) {
+            if (InputValidation.emptyText(numberText)) {
+                System.out.println("Can't be blank. Please, write a number valid");
+                numberText = sc.nextLine();
+                continue;
+            }
+            int num = 0;
+            try {
+                num = Integer.parseInt(numberText.trim());
+            } catch (Exception e) {
+                System.out.println("You input a invalid number\n" + prompt);
+                numberText = sc.nextLine();
+                continue;
+            }
+            if (InputValidation.numNegative(num)) {// es true si el valor es negativo
+                System.out.println("Data cannot be negative.\n" + prompt);
+                numberText = sc.nextLine();
+                continue;
+            }
+            return num;
+        }
     }
 
     // This is maybe a prototype, because the method does't validate $ or ','
-    private static BigDecimal parsePrice(String textPrice) {
-        if (InputValidation.emptyText(textPrice))
+    private static BigDecimal parsePrice(Scanner sc, String textPrice) {
+        if (InputValidation.emptyText(textPrice)) {
             throw new IllegalArgumentException("The price cannot be blank");
+        }
         BigDecimal price = new BigDecimal(textPrice.trim());
         if (InputValidation.priceNegative(price)) {
             throw new IllegalArgumentException("The price cannot be negative");
