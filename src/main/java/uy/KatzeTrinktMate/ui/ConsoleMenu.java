@@ -38,7 +38,7 @@ public class ConsoleMenu {
                 switch (opt) {
                     case "1":
                         if (service.listBooks().isEmpty())
-                            System.out.println("There not are books :P\n");
+                            System.out.println("There are not books :P\n");
                         for (Book allBooks : service.listBooks()) {
                             System.out.println(allBooks);
                         }
@@ -117,16 +117,16 @@ public class ConsoleMenu {
         // service.searchOfBooks return a Set a book's colletion. if return
         List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
         if (listBooks.isEmpty()) {
-            System.out.println("No book found");
+            System.out.println("Book not found");
             return Optional.empty();
         }
 
         System.out.println("What's book do you want to choice?: ");
-        for (int i = 0; i < listBooks.size(); i++) {
+        for (int i = 0; i < listBooks.size(); i++) 
             System.out.println((i + 1) + ") " + listBooks.get(i));
-        }
+        
         while (true) {
-            int choiceInt = parseValidNumber(in, "\nEnter the book number: ");
+            int choiceInt = parseValidNumber(in, "\nEnter the book number(is between 1 and " +listBooks.size() + " ): ");
 
             if (choiceInt > 0 && choiceInt <= listBooks.size()) {
                 return Optional.of(listBooks.get(choiceInt - 1));
