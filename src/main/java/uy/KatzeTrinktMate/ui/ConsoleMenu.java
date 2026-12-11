@@ -99,13 +99,22 @@ public class ConsoleMenu {
             Optional<Book> bookToDelete = chooseBook(in,
                     "What's book do you want to delete?\nType the name's book or the author's book: ");
             bookToDelete.ifPresentOrElse(Book -> {
-                service.deleteBook(Book.getId());
-                System.out.println("Book is was deleted :D");
-            }, () -> System.out.println("The book is already no exist"));
+                String confirm = validateText(in, "Type yes if you want to confirm to delete the book "
+                        + Book.getTitle() + ". If not, type any keyborard").toLowerCase();
+                switch (confirm) {
+                    case "yes", "y", "yeah", "si":
+                        service.deleteBook(Book.getId());
+                        System.out.println("Book is was deleted :D");
+                        break;
+                    default:
+                        throw new OperationCanceledException("Registration was canceled by user");
+                }
+
+            }, () -> new BookNotFoundException("The book is already no exist"));
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException e) {
-            System.out.println("There is was happend something -> " + e);
+            System.out.println(e);
         }
     }
 
@@ -122,11 +131,12 @@ public class ConsoleMenu {
         }
 
         System.out.println("What's book do you want to choice?: ");
-        for (int i = 0; i < listBooks.size(); i++) 
+        for (int i = 0; i < listBooks.size(); i++)
             System.out.println((i + 1) + ") " + listBooks.get(i));
-        
+
         while (true) {
-            int choiceInt = parseValidNumber(in, "\nEnter the book number(is between 1 and " +listBooks.size() + " ): ");
+            int choiceInt = parseValidNumber(in,
+                    "\nEnter the book number(is between 1 and " + listBooks.size() + " ): ");
 
             if (choiceInt > 0 && choiceInt <= listBooks.size()) {
                 return Optional.of(listBooks.get(choiceInt - 1));
