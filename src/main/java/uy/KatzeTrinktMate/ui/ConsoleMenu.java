@@ -52,6 +52,7 @@ public class ConsoleMenu {
                         deleteABook(in);
                         break;
                     case "5":
+                        searchBookList(in);
                         break;
                     case "6":
                         break;
@@ -72,7 +73,7 @@ public class ConsoleMenu {
 
     }
 
-    // done
+    // done option 2
     private void addNewBook(Scanner sc) {
         System.out.println("Well, let's go to make the book :D\nIf you exit, write exit0");
         try {
@@ -93,27 +94,49 @@ public class ConsoleMenu {
         }
     }
 
-    // in process
+    // done option 4
     private void deleteABook(Scanner in) {
         try {
             Optional<Book> bookToDelete = chooseBook(in,
                     "Enter the book title or author to delete :D ");
-            bookToDelete.ifPresentOrElse(Book -> {
-                String confirm = validateText(in, "Delete \"" + Book.getTitle() + "\"? Type 'yes' to confirm or anything else to cancel:\n").toLowerCase();
+            bookToDelete.ifPresentOrElse(book -> {
+                String confirm = validateText(in,
+                        "Delete \"" + book.getTitle() + "\"? Type 'yes' to confirm or anything else to cancel:\n")
+                        .toLowerCase();
                 switch (confirm) {
                     case "yes", "y", "yeah", "si":
-                        service.deleteBook(Book.getId());
+                        service.deleteBook(book.getId());
                         System.out.println("Book is was deleted :D");
                         break;
                     default:
                         throw new OperationCanceledException("Registration was canceled by user");
                 }
 
-            }, () -> new BookNotFoundException("The book is already no exist"));
+            }, () -> System.out.println("The book is already no exist"));
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException e) {
-            System.out.println(e);
+            System.out.println(e.getMessage());
+        }
+    }
+
+    // in process option 5
+    private void searchBookList(Scanner in) {
+        try {
+            String bookSearch = validateText(in, "Type the book what do you search:");
+            List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
+
+            if (listBooks.isEmpty()) {
+                System.out.println("Book not found");
+                return;
+            }
+            System.out.println("There are book in based you writed: ");
+            for (int i = 0; i < listBooks.size(); i++)
+                System.out.println((i + 1) + ") " + listBooks.get(i));
+
+        } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
+                | OperationCanceledException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -152,7 +175,7 @@ public class ConsoleMenu {
             if (nameBook.trim().toLowerCase().equals("exit0"))
                 throw new OperationCanceledException("Registration was canceled by user");
             if (InputValidation.emptyText(nameBook)) {
-                System.out.println("Please, enter a name of a book. Can't be null");
+                System.out.println("The text can't be null");
                 continue;
             }
             return nameBook.trim();
