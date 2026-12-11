@@ -102,7 +102,7 @@ public class ConsoleMenu {
         try {
             Optional<Book> bookToDelete = chooseBook(in,
                     "Enter the book title or author to delete :D ");
-            bookToDelete.ifPresentOrElse(book -> {
+            bookToDelete.ifPresent(book -> {
                 String confirm = validateText(in,
                         "Delete \"" + book.getTitle() + "\"? Type 'yes' to confirm or anything else to cancel:\n")
                         .toLowerCase();
@@ -115,7 +115,7 @@ public class ConsoleMenu {
                         throw new OperationCanceledException("Registration was canceled by user");
                 }
 
-            }, () -> System.out.println("The book is already no exist"));
+            });
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException e) {
@@ -123,7 +123,7 @@ public class ConsoleMenu {
         }
     }
 
-    // in process option 5
+    //done option 5
     private void searchBookList(Scanner in) {
         try {
             String bookSearch = validateText(in, "Type the book what do you search:");
