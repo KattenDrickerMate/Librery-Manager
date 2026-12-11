@@ -128,12 +128,11 @@ public class ConsoleMenu {
         try {
             String bookSearch = validateText(in, "Type the book what do you search:");
             List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
-
             if (listBooks.isEmpty()) {
                 System.out.println("Book not found");
                 return;
             }
-            System.out.println("There are book in based you writed: ");
+            System.out.println("There are book in based do you writed: ");
             for (int i = 0; i < listBooks.size(); i++)
                 System.out.println((i + 1) + ") " + listBooks.get(i));
 
