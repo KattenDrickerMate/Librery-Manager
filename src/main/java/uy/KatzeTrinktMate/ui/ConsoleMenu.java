@@ -97,10 +97,9 @@ public class ConsoleMenu {
     private void deleteABook(Scanner in) {
         try {
             Optional<Book> bookToDelete = chooseBook(in,
-                    "What's book do you want to delete?\nType the name's book or the author's book: ");
+                    "Enter the book title or author to delete :D ");
             bookToDelete.ifPresentOrElse(Book -> {
-                String confirm = validateText(in, "Type yes if you want to confirm to delete the book "
-                        + Book.getTitle() + ". If not, type any keyborard: \n").toLowerCase();
+                String confirm = validateText(in, "Delete \"" + Book.getTitle() + "\"? Type 'yes' to confirm or anything else to cancel:\n").toLowerCase();
                 switch (confirm) {
                     case "yes", "y", "yeah", "si":
                         service.deleteBook(Book.getId());
