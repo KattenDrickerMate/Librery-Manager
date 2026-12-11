@@ -2,7 +2,10 @@ package uy.KatzeTrinktMate.ui;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.Scanner;
 
 import uy.KatzeTrinktMate.exception.*;
@@ -53,7 +56,7 @@ public class ConsoleMenu {
                     case "6":
                         break;
                     case "7", "exit":
-                        System.out.println("\nWell, Good bye :D");
+                        System.out.println("Well, Good bye :D");
                         break menu;
                     default:
                         System.out.println("Please type a number from 1 to 7\n");
@@ -68,11 +71,13 @@ public class ConsoleMenu {
         in.close();
 
     }
-    //done
+
+    // done
     private void addNewBook(Scanner sc) {
         System.out.println("Well, let's go to make the book :D\nIf you exit, write exit0");
         try {
-            // we validation the data's book with methods have as parametrs the Scanner and prompt
+            // we validation the data's book with methods have as parametrs the Scanner and
+            // prompt
             String nameBook = validateText(sc, "First, What is the name of book?");
             String isbnBook = validateText(sc, "Enter the ISBN of book: ");
             String booksAuthor = validateText(sc, "Enter the name of the book's author: ");
@@ -83,18 +88,50 @@ public class ConsoleMenu {
             service.addBook(new Book(null, isbnBook, nameBook, booksAuthor, yearBook, stockBook, priceBook));
             System.out.println("The book " + nameBook + " is was added :D\n");
         } catch (OperationCanceledException | IllegalArgumentException | BookNotFoundException | DuplicateIsbnException
-                    | InvalidBookException e) {
-            System.out.println("Registration was canceled by user\n");
+                | InvalidBookException e) {
+            System.out.println("There is was happend something -> " + e);
         }
     }
 
-    private void deleteABook(Scanner in){
+    // in process
+    private void deleteABook(Scanner in) {
         try {
-            System.out.println("What's book do you want to delete?\n type the name's book or the author's book");
-            String bookSearch = in.nextLine();
-            service.searchOfBooks(bookSearch);
-        } catch (BookNotFoundException | IllegalArgumentException |NoSuchElementException e) {
-            System.out.println();
+            Optional<Book> bookToDelete = chooseBook(in,
+                    "What's book do you want to delete?\nType the name's book or the author's book: ");
+            bookToDelete.ifPresentOrElse(Book -> {
+                service.deleteBook(Book.getId());
+                System.out.println("Book is was deleted :D");
+            }, () -> System.out.println("The book is already no exist"));
+
+        } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
+                | OperationCanceledException e) {
+            System.out.println("There is was happend something -> " + e);
+        }
+    }
+
+    private Optional<Book> chooseBook(Scanner in, String prompt) {
+        // validateText valida si escribio el usuario algo, si no asi, le pide que
+        // escriba algo.
+        // Para cancelar la busqueda escribes "exit0"
+        String bookSearch = validateText(in, prompt);
+        // service.searchOfBooks return a Set a book's colletion. if return
+        List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
+        if (listBooks.isEmpty()) {
+            System.out.println("No book found");
+            return Optional.empty();
+        }
+
+        System.out.println("What's book do you want to choice?: ");
+        for (int i = 0; i < listBooks.size(); i++) {
+            System.out.println((i + 1) + ") " + listBooks.get(i));
+        }
+        while (true) {
+            int choiceInt = parseValidNumber(in, "\nEnter the book number: ");
+
+            if (choiceInt > 0 && choiceInt <= listBooks.size()) {
+                return Optional.of(listBooks.get(choiceInt - 1));
+            }
+            System.out.println("Invalid option. Enter choice between 1 and " + listBooks.size());
         }
     }
 
@@ -104,7 +141,7 @@ public class ConsoleMenu {
         while (true) {
             String nameBook = sc.nextLine();
             if (nameBook.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceledException("");
+                throw new OperationCanceledException("Registration was canceled by user");
             if (InputValidation.emptyText(nameBook)) {
                 System.out.println("Please, enter a name of a book. Can't be null");
                 continue;
@@ -119,7 +156,7 @@ public class ConsoleMenu {
             System.out.print(prompt);
             String numberText = sc.nextLine();
             if (numberText.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceledException("");
+                throw new OperationCanceledException("Registration was canceled by user");
 
             if (InputValidation.emptyText(numberText)) {
                 System.out.println("Can't be blank. Please, write a number valid");
