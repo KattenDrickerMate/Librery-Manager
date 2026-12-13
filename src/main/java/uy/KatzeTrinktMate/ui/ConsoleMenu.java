@@ -151,38 +151,38 @@ public class ConsoleMenu {
 
             bookStock.ifPresent(book -> {
                 int oldStock = book.getStock();
-                int newStock = 0;
+                int inputStock = 0;
                 opt: while (true) {
                     String optStock = validateText(in,
                             "Do you want to add(1) or remove(2) the stock of '" + book.getTitle() + "': ");
                     System.out.println("\nIf you don't want to make changes, enter 0");
-                    switch (optStock) {
+                    switch (optStock.toLowerCase()) {
                         case "add", "1", "a":
-                            newStock = parseValidNumber(in,
+                            inputStock = parseValidNumber(in,
                                     "How many do you want to add? (Stock actual:" + oldStock + ")");
                             break opt;
                         case "remove", "2", "r", "rm":
-                            newStock = -parseValidNumber(in,
+                            inputStock = -parseValidNumber(in,
                                     "How many do you want to remove? (Stock actual:" + oldStock + ")");
                             break opt;
                         default:
                             System.out.println("Invalid input");
                             break;
                     }
-                    ;
+                    
                 }
 
-                if (newStock == 0) {
+                service.adjustStock(book.getId(), inputStock);
+                if (inputStock == 0) {
                     System.out.println("No changes were made");
                 } else {
                     System.out
-                            .println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + newStock));
+                            .println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + inputStock));
                 }
-                service.adjustStock(book.getId(), newStock);
             });
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
-                | OperationCanceledException e) {
+                | OperationCanceledException | InvalidBookException e) {
             System.out.println(e.getMessage());
         }
     }
