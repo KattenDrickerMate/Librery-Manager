@@ -153,14 +153,17 @@ public class ConsoleMenu {
                 int oldStock = book.getStock();
                 int newStock = 0;
                 opt: while (true) {
-                    String optStock = validateText(in, "Do you want to add or remove the stock of '" + book.getTitle() + "': ");
+                    String optStock = validateText(in,
+                            "Do you want to add(1) or remove(2) the stock of '" + book.getTitle() + "': ");
                     System.out.println("\nIf you don't want to make changes, enter 0");
                     switch (optStock) {
-                        case "add", "1":
-                            newStock = parseValidNumber(in, "How many do you want to add? (Stock actual:"+oldStock+")");
+                        case "add", "1", "a":
+                            newStock = parseValidNumber(in,
+                                    "How many do you want to add? (Stock actual:" + oldStock + ")");
                             break opt;
-                        case "remove", "2":
-                            newStock = -parseValidNumber(in, "How many do you want to remove? (Stock actual:"+oldStock+")");
+                        case "remove", "2", "r", "rm":
+                            newStock = -parseValidNumber(in,
+                                    "How many do you want to remove? (Stock actual:" + oldStock + ")");
                             break opt;
                         default:
                             System.out.println("Invalid input");
@@ -172,7 +175,8 @@ public class ConsoleMenu {
                 if (newStock == 0) {
                     System.out.println("No changes were made");
                 } else {
-                    System.out.println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + newStock));
+                    System.out
+                            .println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + newStock));
                 }
                 service.adjustStock(book.getId(), newStock);
             });
