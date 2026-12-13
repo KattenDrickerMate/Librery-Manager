@@ -80,13 +80,13 @@ public class BookService {
 
     public Set<Book> searchOfBooks(String text) {
         Set<Book> resultToSearch = new LinkedHashSet<>();
-        
+
         if (InputValidation.emptyText(text))
             return resultToSearch;
 
         List<Book> bookByAuthors = bookRepo.bookForAuthor(text);
         List<Book> bookByTitles = bookRepo.bookForTitle(text);
-        
+
         resultToSearch.addAll(bookByAuthors);
         resultToSearch.addAll(bookByTitles);
         return resultToSearch;
@@ -102,7 +102,8 @@ public class BookService {
         int oldStock = bookStock.getStock();
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Not enough stock: available "+ oldStock +", requested: " + Math.abs(quantity) +" ("+ (Math.abs(quantity) - oldStock) + " missing). ");
+            throw new InvalidBookException("Not enough stock: available " + oldStock + ", requested: "
+                    + Math.abs(quantity) + " (" + (Math.abs(quantity) - oldStock) + " missing). ");
         }
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
