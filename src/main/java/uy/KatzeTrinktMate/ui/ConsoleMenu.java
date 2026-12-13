@@ -55,8 +55,9 @@ public class ConsoleMenu {
                         searchBookList(in);
                         break;
                     case "6":
+                        adjustingStock(in);
                         break;
-                    case "7", "exit":
+                    case "7", "exit", "exit0":
                         System.out.println("Well, Good bye :D");
                         break menu;
                     default:
@@ -144,6 +145,42 @@ public class ConsoleMenu {
 
     // in process option 6
     private void adjustingStock(Scanner in) {
+        try {
+            // variable to save a book of user was search
+            Optional<Book> bookStock = chooseBook(in, "Enter the book title or author to update its stock:");
+
+            bookStock.ifPresent(book -> {
+                int oldStock = book.getStock();
+                int newStock = 0;
+                opt: while (true) {
+                    String optStock = validateText(in, "Do you want to add or remove the stock of '" + book.getTitle() + "': ");
+                    System.out.println("\nIf you don't want to make changes, enter 0");
+                    switch (optStock) {
+                        case "add", "1":
+                            newStock = parseValidNumber(in, "How many do you want to add? (Stock actual:"+oldStock+")");
+                            break opt;
+                        case "remove", "2":
+                            newStock = -parseValidNumber(in, "How many do you want to remove? (Stock actual:"+oldStock+")");
+                            break opt;
+                        default:
+                            System.out.println("Invalid input");
+                            break;
+                    }
+                    ;
+                }
+
+                if (newStock == 0) {
+                    System.out.println("No changes were made");
+                } else {
+                    System.out.println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + newStock));
+                }
+                service.adjustStock(book.getId(), newStock);
+            });
+
+        } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
+                | OperationCanceledException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     // Methods for validating or filtering books
@@ -166,7 +203,7 @@ public class ConsoleMenu {
 
         while (true) {
             int choiceInt = parseValidNumber(in,
-                    "\nEnter the book number(is between 1 and " + listBooks.size() + " ): ");
+                    "\nEnter the book number(is between 1 and " + listBooks.size() + "): ");
 
             if (choiceInt > 0 && choiceInt <= listBooks.size()) {
                 return Optional.of(listBooks.get(choiceInt - 1));
