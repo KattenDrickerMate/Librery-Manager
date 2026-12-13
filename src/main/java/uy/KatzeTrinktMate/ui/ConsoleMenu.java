@@ -94,8 +94,9 @@ public class ConsoleMenu {
         }
     }
 
-    //in process option 3
-    private void editABook(Scanner in){}
+    // in process option 3
+    private void editABook(Scanner in) {
+    }
 
     // done option 4
     private void deleteABook(Scanner in) {
@@ -123,7 +124,7 @@ public class ConsoleMenu {
         }
     }
 
-    //done option 5
+    // done option 5
     private void searchBookList(Scanner in) {
         try {
             String bookSearch = validateText(in, "Type the book what do you search:");
@@ -141,11 +142,12 @@ public class ConsoleMenu {
         }
     }
 
-    //in process option 6
-    private void adjustingStock(Scanner in){}
+    // in process option 6
+    private void adjustingStock(Scanner in) {
+    }
 
-    //Methods for validating or filtering books
-    //done
+    // Methods for validating or filtering books
+    // done
     private Optional<Book> chooseBook(Scanner in, String prompt) {
         // validateText valida si escribio el usuario algo, si no asi, le pide que
         // escriba algo.

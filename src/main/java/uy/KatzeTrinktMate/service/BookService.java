@@ -96,13 +96,13 @@ public class BookService {
     // or add books
     public Book adjustStock(Long id, int quantity) {
         Book bookStock = findById(id);
-        int oldStock = bookStock.getStock();
         if (quantity == 0) {
             return bookStock;
         }
+        int oldStock = bookStock.getStock();
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + (oldStock - Math.abs(quantity)));
+            throw new InvalidBookException("Not enough stock: available "+ oldStock +", requested: " + Math.abs(quantity) +" ("+ (Math.abs(quantity) - oldStock) + " missing). ");
         }
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);
