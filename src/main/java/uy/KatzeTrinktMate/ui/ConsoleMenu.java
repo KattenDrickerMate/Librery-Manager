@@ -155,29 +155,29 @@ public class ConsoleMenu {
                 opt: while (true) {
                     String optStock = validateText(in,
                             "Do you want to add(1) or remove(2) the stock of '" + book.getTitle() + "': ");
-                    System.out.println("\nIf you don't want to make changes, enter 0");
                     switch (optStock.toLowerCase()) {
                         case "add", "1", "a":
                             inputStock = parseValidNumber(in,
-                                    "How many do you want to add? (Stock actual:" + oldStock + ")");
+                                    "How many do you want to add? (current actual: " + oldStock + ") ");
+                            System.out.println("\nIf you don't want to make changes, enter 0");
                             break opt;
                         case "remove", "2", "r", "rm":
                             inputStock = -parseValidNumber(in,
-                                    "How many do you want to remove? (Stock actual:" + oldStock + ")");
+                                    "How many do you want to remove? (current Stock: " + oldStock + ") ");
                             break opt;
                         default:
                             System.out.println("Invalid input");
                             break;
                     }
-                    
+
                 }
 
-                service.adjustStock(book.getId(), inputStock);
+                Book newStock = service.adjustStock(book.getId(), inputStock);
                 if (inputStock == 0) {
                     System.out.println("No changes were made");
                 } else {
                     System.out
-                            .println("Stock updated. old stock: " + oldStock + " new stock: " + (oldStock + inputStock));
+                            .println("Stock updated. Old stock: " + oldStock + "\nNew stock: " + newStock.getStock());
                 }
             });
 
