@@ -102,7 +102,7 @@ public class BookService {
         }
         int totalStock = oldStock + quantity;
         if (InputValidation.numNegative(totalStock)) {
-            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + (oldStock - quantity));
+            throw new InvalidBookException("Not enough stock:\navailable "+ oldStock +", requested " + (oldStock - Math.abs(quantity)));
         }
         bookStock.setStock(totalStock);
         return bookRepo.editBook(id, bookStock);

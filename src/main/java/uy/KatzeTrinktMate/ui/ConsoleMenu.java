@@ -133,8 +133,7 @@ public class ConsoleMenu {
                 return;
             }
             System.out.println("There are book in based do you writed: ");
-            for (int i = 0; i < listBooks.size(); i++)
-                System.out.println((i + 1) + ") " + listBooks.get(i));
+            listBooks.forEach(System.out::println);
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException e) {
