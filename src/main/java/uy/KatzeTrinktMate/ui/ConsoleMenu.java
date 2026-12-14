@@ -117,16 +117,16 @@ public class ConsoleMenu {
                                 + ", press Enter to keep):");
                 int newYear = parseValidNumber(in, String.valueOf(oldBook.getYear()),
                         "Enter the new year\nTitle (current:" + oldBook.getYear() + ", press Enter to keep):");
-                System.out.println(newYear);
                 BigDecimal newPrice = parsePrice(in, String.valueOf(oldBook.getPrice()),
                         "Enter the new year\nTitle (current:" + oldBook.getPrice() + ", press Enter to keep):");
 
-                    Book newBook = new Book(oldBook.getId(), newIsbn, newTitle, newAuthor, newYear, oldBook.getStock(), newPrice);
-
-                    });
+                service.editBook(oldBook.getId(),
+                        new Book(oldBook.getId(), newIsbn, newTitle, newAuthor, newYear, oldBook.getStock(), newPrice));
+                System.out.println("The book was edited :D");
+            });
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
-                | OperationCanceledException | InvalidBookException e) {
-            System.out.println(e.getMessage());
+                | OperationCanceledException | DuplicateIsbnException | InvalidBookException e) {
+            System.out.println(e.getMessage() + ". The book wasn't update");
         }
 
     }
