@@ -120,7 +120,10 @@ public class ConsoleMenu {
                 System.out.println(newYear);
                 BigDecimal newPrice = parsePrice(in, String.valueOf(oldBook.getPrice()),
                         "Enter the new year\nTitle (current:" + oldBook.getPrice() + ", press Enter to keep):");
-            });
+
+                    Book newBook = new Book(oldBook.getId(), newIsbn, newTitle, newAuthor, newYear, oldBook.getStock(), newPrice);
+
+                    });
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException | InvalidBookException e) {
             System.out.println(e.getMessage());
@@ -252,7 +255,7 @@ public class ConsoleMenu {
         while (true) {
             String nameBook = sc.nextLine();
             if (nameBook.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceledException("Registration was canceled by user");
+                throw new OperationCanceledException("Operation was canceled by user");
             if (InputValidation.emptyText(nameBook)) {
                 System.out.println("The text can't be null");
                 continue;
