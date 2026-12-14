@@ -108,17 +108,17 @@ public class ConsoleMenu {
                 // Input new data
                 System.out.println("Enter the new data (press entre to skip)");
                 String newIsbn = validateSameText(in, oldBook.getIsbn(),
-                        "Do you change the book's isbn?\nTitle (current:" + oldBook.getIsbn()
+                        "Do you change the book's isbn?\nISBN (current:" + oldBook.getIsbn()
                                 + ", press Enter to keep): ");
                 String newTitle = validateSameText(in, oldBook.getTitle(),
                         "Enter new title:\nTitle (current:" + oldBook.getTitle() + ", press Enter to keep):");
                 String newAuthor = validateSameText(in, oldBook.getAuthor(),
-                        "Enter the new name of author\nTitle (current:" + oldBook.getAuthor()
+                        "Enter the new name of author\nAuthor (current:" + oldBook.getAuthor()
                                 + ", press Enter to keep):");
                 int newYear = parseValidNumber(in, String.valueOf(oldBook.getYear()),
-                        "Enter the new year\nTitle (current:" + oldBook.getYear() + ", press Enter to keep):");
+                        "Enter the new year\nYear (current:" + oldBook.getYear() + ", press Enter to keep):");
                 BigDecimal newPrice = parsePrice(in, String.valueOf(oldBook.getPrice()),
-                        "Enter the new year\nTitle (current:" + oldBook.getPrice() + ", press Enter to keep):");
+                        "Enter the new price\nPrice (current:" + oldBook.getPrice() + ", press Enter to keep):");
 
                 service.editBook(oldBook.getId(),
                         new Book(oldBook.getId(), newIsbn, newTitle, newAuthor, newYear, oldBook.getStock(), newPrice));
