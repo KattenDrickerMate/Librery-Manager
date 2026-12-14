@@ -126,7 +126,7 @@ public class ConsoleMenu {
             });
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException | DuplicateIsbnException | InvalidBookException e) {
-            System.out.println(e.getMessage() + ". The book wasn't update");
+            System.out.println(e.getMessage() + ". The book wasn't updated");
         }
 
     }
@@ -189,12 +189,12 @@ public class ConsoleMenu {
                             "Do you want to add(1) or remove(2) the stock of '" + book.getTitle() + "': ");
                     switch (optStock.toLowerCase()) {
                         case "add", "1", "a":
-                            inputStock = parseValidNumber(in, "null",
+                            inputStock = parseValidNumber(in, "",
                                     "How many do you want to add? (current actual: " + oldStock + ") ");
                             System.out.println("\nIf you don't want to make changes, enter 0");
                             break opt;
                         case "remove", "2", "r", "rm":
-                            inputStock = -parseValidNumber(in, "null",
+                            inputStock = -parseValidNumber(in, "",
                                     "How many do you want to remove? (current Stock: " + oldStock + ") ");
                             break opt;
                         default:
@@ -269,7 +269,7 @@ public class ConsoleMenu {
         System.out.print(prompt);
         String newData = in.nextLine().trim();
         if (newData.equalsIgnoreCase("exit0"))
-            throw new OperationCanceledException("Registration was canceled by user");
+            throw new OperationCanceledException("Operation was canceled by user");
         if (newData.isEmpty()) {
             return oldData;
         }
@@ -312,11 +312,11 @@ public class ConsoleMenu {
     // This is maybe a prototype, because the method does't validate $ or ','
     // but for now is done
     private static BigDecimal parsePrice(Scanner sc, String oldPrice, String promptPrice) {
-        System.out.print(promptPrice);
         while (true) {
+        System.out.print(promptPrice);
             String textPrice = sc.nextLine();
             if (textPrice.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceledException("Registration was canceled by user");
+                throw new OperationCanceledException("Operation was canceled by user");
 
             if (InputValidation.emptyText(textPrice)) {
                 if (!InputValidation.emptyText(oldPrice.trim())) {
