@@ -56,7 +56,13 @@ public class ConsoleMenu {
                         deleteABook(in);
                         break;
                     case "5":
-                        searchBookList(in);
+                        List<Book> listBooks = searchBookList(in);
+                        if (listBooks != null) {
+                            System.out.println("What's book do you want to choice?: ");
+                            listBooks.forEach(System.out::println);
+                        } else {
+                            System.out.println("Book not found");
+                        }
                         break;
                     case "6":
                         adjustingStock(in);
@@ -100,7 +106,7 @@ public class ConsoleMenu {
         }
     }
 
-    // in process option 3
+    // done option 3
     private void editABook(Scanner in) {
         try {
             Optional<Book> newData = chooseBook(in, "Enter the book to edit data: ");
@@ -158,21 +164,17 @@ public class ConsoleMenu {
     }
 
     // done option 5
-    private void searchBookList(Scanner in) {
+    private List<Book> searchBookList(Scanner in) {
         try {
             String bookSearch = validateText(in, "Type the book what do you search:");
             List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
-            if (listBooks.isEmpty()) {
-                System.out.println("Book not found");
-                return;
-            }
-            System.out.println("There are book in based do you writed: ");
-            listBooks.forEach(System.out::println);
+            return (listBooks.isEmpty()) ? null : listBooks;
 
         } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
                 | OperationCanceledException e) {
             System.out.println(e.getMessage());
         }
+        return null;
     }
 
     // done option 6
@@ -223,17 +225,11 @@ public class ConsoleMenu {
 
     // done
     private Optional<Book> chooseBook(Scanner in, String prompt) {
-        // validateText valida si escribio el usuario algo, si no asi, le pide que
-        // escriba algo.
-        // Para cancelar la busqueda escribes "exit0"
-        String bookSearch = validateText(in, prompt);
-        // service.searchOfBooks return a Set a book's colletion. if return
-        List<Book> listBooks = new ArrayList<>(service.searchOfBooks(bookSearch));
+        List<Book> listBooks = searchBookList(in);
         if (listBooks.isEmpty()) {
             System.out.println("Book not found");
             return Optional.empty();
         }
-
         System.out.println("What's book do you want to choice?: ");
         for (int i = 0; i < listBooks.size(); i++)
             System.out.println((i + 1) + ") " + listBooks.get(i));
@@ -313,7 +309,7 @@ public class ConsoleMenu {
     // but for now is done
     private static BigDecimal parsePrice(Scanner sc, String oldPrice, String promptPrice) {
         while (true) {
-        System.out.print(promptPrice);
+            System.out.print(promptPrice);
             String textPrice = sc.nextLine();
             if (textPrice.trim().toLowerCase().equals("exit0"))
                 throw new OperationCanceledException("Operation was canceled by user");
