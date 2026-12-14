@@ -8,7 +8,10 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Scanner;
 
-import uy.KatzeTrinktMate.exception.*;
+import uy.KatzeTrinktMate.exception.BookNotFoundException;
+import uy.KatzeTrinktMate.exception.DuplicateIsbnException;
+import uy.KatzeTrinktMate.exception.InvalidBookException;
+import uy.KatzeTrinktMate.exception.OperationCanceledException;
 import uy.KatzeTrinktMate.model.Book;
 import uy.KatzeTrinktMate.service.BookService;
 import uy.KatzeTrinktMate.util.InputValidation;
@@ -47,6 +50,7 @@ public class ConsoleMenu {
                         addNewBook(in);
                         break;
                     case "3":
+                        editABook(in);
                         break;
                     case "4":
                         deleteABook(in);
@@ -83,9 +87,10 @@ public class ConsoleMenu {
             String nameBook = validateText(sc, "First, What is the name of book?");
             String isbnBook = validateText(sc, "Enter the ISBN of book: ");
             String booksAuthor = validateText(sc, "Enter the name of the book's author: ");
-            int yearBook = parseValidNumber(sc, "Enter the year of book: ");
-            int stockBook = parseValidNumber(sc, "Enter the stock for '" + nameBook + "' (or 0 if out of stock): ");
-            BigDecimal priceBook = parsePrice(sc, "Finally, enter the price (numbers only): ");
+            int yearBook = parseValidNumber(sc, "", "Enter the year of book: ");
+            int stockBook = parseValidNumber(sc, "",
+                    "Enter the stock for '" + nameBook + "' (or 0 if out of stock): ");
+            BigDecimal priceBook = parsePrice(sc, "", "Finally, enter the price (numbers only): ");
 
             service.addBook(new Book(null, isbnBook, nameBook, booksAuthor, yearBook, stockBook, priceBook));
             System.out.println("The book " + nameBook + " is was added :D\n");
@@ -97,6 +102,30 @@ public class ConsoleMenu {
 
     // in process option 3
     private void editABook(Scanner in) {
+        try {
+            Optional<Book> newData = chooseBook(in, "Enter the book to edit data: ");
+            newData.ifPresent(oldBook -> {
+                // Input new data
+                System.out.println("Enter the new data (press entre to skip)");
+                String newIsbn = validateSameText(in, oldBook.getIsbn(),
+                        "Do you change the book's isbn?\nTitle (current:" + oldBook.getIsbn()
+                                + ", press Enter to keep): ");
+                String newTitle = validateSameText(in, oldBook.getTitle(),
+                        "Enter new title:\nTitle (current:" + oldBook.getTitle() + ", press Enter to keep):");
+                String newAuthor = validateSameText(in, oldBook.getAuthor(),
+                        "Enter the new name of author\nTitle (current:" + oldBook.getAuthor()
+                                + ", press Enter to keep):");
+                int newYear = parseValidNumber(in, String.valueOf(oldBook.getYear()),
+                        "Enter the new year\nTitle (current:" + oldBook.getYear() + ", press Enter to keep):");
+                System.out.println(newYear);
+                BigDecimal newPrice = parsePrice(in, String.valueOf(oldBook.getPrice()),
+                        "Enter the new year\nTitle (current:" + oldBook.getPrice() + ", press Enter to keep):");
+            });
+        } catch (BookNotFoundException | IllegalArgumentException | NoSuchElementException
+                | OperationCanceledException | InvalidBookException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 
     // done option 4
@@ -143,7 +172,7 @@ public class ConsoleMenu {
         }
     }
 
-    // in process option 6
+    // done option 6
     private void adjustingStock(Scanner in) {
         try {
             // variable to save a book of user was search
@@ -157,12 +186,12 @@ public class ConsoleMenu {
                             "Do you want to add(1) or remove(2) the stock of '" + book.getTitle() + "': ");
                     switch (optStock.toLowerCase()) {
                         case "add", "1", "a":
-                            inputStock = parseValidNumber(in,
+                            inputStock = parseValidNumber(in, "null",
                                     "How many do you want to add? (current actual: " + oldStock + ") ");
                             System.out.println("\nIf you don't want to make changes, enter 0");
                             break opt;
                         case "remove", "2", "r", "rm":
-                            inputStock = -parseValidNumber(in,
+                            inputStock = -parseValidNumber(in, "null",
                                     "How many do you want to remove? (current Stock: " + oldStock + ") ");
                             break opt;
                         default:
@@ -188,6 +217,7 @@ public class ConsoleMenu {
     }
 
     // Methods for validating or filtering books
+
     // done
     private Optional<Book> chooseBook(Scanner in, String prompt) {
         // validateText valida si escribio el usuario algo, si no asi, le pide que
@@ -206,7 +236,7 @@ public class ConsoleMenu {
             System.out.println((i + 1) + ") " + listBooks.get(i));
 
         while (true) {
-            int choiceInt = parseValidNumber(in,
+            int choiceInt = parseValidNumber(in, "",
                     "\nEnter the book number(is between 1 and " + listBooks.size() + "): ");
 
             if (choiceInt > 0 && choiceInt <= listBooks.size()) {
@@ -232,26 +262,44 @@ public class ConsoleMenu {
     }
 
     // done
-    private static int parseValidNumber(Scanner sc, String prompt) {
+    private static String validateSameText(Scanner in, String oldData, String prompt) {
+        System.out.print(prompt);
+        String newData = in.nextLine().trim();
+        if (newData.equalsIgnoreCase("exit0"))
+            throw new OperationCanceledException("Registration was canceled by user");
+        if (newData.isEmpty()) {
+            return oldData;
+        }
+        return newData;
+    }
+
+    // done
+    private static int parseValidNumber(Scanner sc, String oldNum, String prompt) {
         while (true) {
             System.out.print(prompt);
             String numberText = sc.nextLine();
+
             if (numberText.trim().toLowerCase().equals("exit0"))
-                throw new OperationCanceledException("Registration was canceled by user");
+                throw new OperationCanceledException("Operation was canceled by user");
 
             if (InputValidation.emptyText(numberText)) {
-                System.out.println("Can't be blank. Please, write a number valid");
-                continue;
+                if (!InputValidation.emptyText(oldNum.trim())) {
+                    numberText = oldNum;
+                } else {
+                    System.out.println("Can't be blank. Please, write a valid number");
+                    continue;
+                }
             }
+
             int num = 0;
             try {
                 num = Integer.parseInt(numberText.trim());
             } catch (NumberFormatException e) {
-                System.out.println("You input a invalid number\n" + prompt);
+                System.out.println("Write a valid number");
                 continue;
             }
             if (InputValidation.numNegative(num)) {// es true si el valor es negativo
-                System.out.println("Data cannot be negative.\n" + prompt);
+                System.out.println("Data cannot be negative.");
                 continue;
             }
             return num;
@@ -259,7 +307,8 @@ public class ConsoleMenu {
     }
 
     // This is maybe a prototype, because the method does't validate $ or ','
-    private static BigDecimal parsePrice(Scanner sc, String promptPrice) {
+    // but for now is done
+    private static BigDecimal parsePrice(Scanner sc, String oldPrice, String promptPrice) {
         System.out.print(promptPrice);
         while (true) {
             String textPrice = sc.nextLine();
@@ -267,14 +316,18 @@ public class ConsoleMenu {
                 throw new OperationCanceledException("Registration was canceled by user");
 
             if (InputValidation.emptyText(textPrice)) {
-                System.out.println("The price cannot be blank");
-                continue;
+                if (!InputValidation.emptyText(oldPrice.trim())) {
+                    textPrice = oldPrice.trim();
+                } else {
+                    System.out.println("The price cannot be blank. Please, write a valid number");
+                    continue;
+                }
             }
             BigDecimal price = null;
             try {
                 price = new BigDecimal(textPrice.trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input price. Write only number price\n" + promptPrice);
+                System.out.println("Write a valid number for the price");
                 continue;
             }
             if (InputValidation.priceNegative(price)) {
