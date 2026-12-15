@@ -152,7 +152,7 @@ public class ConsoleMenu {
                         System.out.println("Book is was deleted :D");
                         break;
                     default:
-                        throw new OperationCanceledException("Registration was canceled by user");
+                        throw new OperationCanceledException("Operation was canceled by user");
                 }
 
             });
