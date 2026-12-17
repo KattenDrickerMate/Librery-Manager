@@ -1,19 +1,11 @@
 package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 
-import javax.sound.midi.InvalidMidiDataException;
-
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 
 import uy.KatzeTrinktMate.exception.DuplicateIsbnException;
@@ -34,7 +26,6 @@ public class BookServiceTest {
     }
 
     @Test
-    @Order(3)
     void addValidBookAssignsIdAndKeepsTitle() {
         Book bookTest = service
                 .addBook(new Book(null, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
@@ -44,19 +35,18 @@ public class BookServiceTest {
     }
 
     @Test
-    @Order(2)
     void addBookWithDuplicateISBNThrows() {
         Book book1 = service.addBook(
                 new Book(30L, "978-0-306-40615-7", "Caperusita Roja", "Gwyn", 1899, 40, new BigDecimal("300")));
         Book book2 = new Book(31L, "978-0-306-40615-7", "Gata magica", "Nose", 2009, 4, new BigDecimal("492"));
+
         DuplicateIsbnException isbnException = assertThrows(DuplicateIsbnException.class, () -> {
             service.addBook(book2);
         });
-        assertTrue(isbnException.getMessage().equalsIgnoreCase(book1.getIsbn().trim()));
+        assertEquals("The book with isbn: " + book2.getIsbn()+ " already exists", isbnException.getMessage());
     }
 
     @Test
-    @Order(1)
     void addBookWithEmptyTitleThrow() {
         Book bookTest = new Book(36L, "978-0-306-40615-2", "", "Gwyn", 1899, 40, new BigDecimal("3003"));
         InvalidBookException res = assertThrows(
