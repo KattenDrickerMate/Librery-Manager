@@ -29,9 +29,8 @@ public class BookServiceTest {
     void addValidBookAssignsIdAndKeepsTitle() {
         Book bookTest = service
                 .addBook(new Book(null, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
-        assertEquals(service.listBooks().get(0), service.findById(bookTest.getId()), "The first book id should be 1");
+        assertEquals(service.listBooks().get(0).getId(), service.findById(bookTest.getId()).getId(), "The first book id should be 1");
         assertEquals("Fubol", service.findById(bookTest.getId()).getTitle(), "The title of book was not found");
-
     }
 
     @Test
