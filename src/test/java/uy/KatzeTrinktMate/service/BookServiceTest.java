@@ -1,6 +1,8 @@
 package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
@@ -25,6 +27,7 @@ public class BookServiceTest {
         service = new BookService(new MemorySaveBook());
     }
 
+    //Test for the valid addBook method
     @Test
     void addValidBookAssignsIdAndKeepsTitle() {
         Book bookTest = service
@@ -53,5 +56,19 @@ public class BookServiceTest {
                 () -> service
                         .addBook(bookTest));
         assertEquals("Title of Book cannot be empty", res.getMessage());
+    }
+
+    //Test for the valid findByID method
+    @Test
+    void getBookWithByID(){
+        service.addBook(new Book(1L, "978-0-306-40615-2", "Empanada con ARROZ", "Gwyn", 1899, 40, new BigDecimal("3003")));
+        Book bookFind = service.findById(1L);
+        assertNotNull(bookFind);
+    }
+    @Test
+    void getNotExistBookWithByID(){
+        service.addBook(new Book(1L, "978-0-306-40615-2", "Empanada con ARROZ", "Gwyn", 1899, 40, new BigDecimal("3003")));
+        Book bookFind = service.findById(1L);
+        assertNull(bookFind);
     }
 }
