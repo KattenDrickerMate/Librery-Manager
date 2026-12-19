@@ -68,9 +68,9 @@ public class BookServiceTest {
 
     @Test
     void getNotBookWithByID() {
-        service.addBook(
-                new Book(1L, "978-0-306-40615-2", "Empanada con ARROZ", "Gwyn", 1899, 40, new BigDecimal("3003")));
-        assertThrows(BookNotFoundException.class, () -> service.findById(null));
+        Long nonExistedntId = 8993L;    
+        BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.findById(nonExistedntId));
+        assertEquals("Book with id: " + nonExistedntId + " wasn't found", res.getMessage());
     }
 
 
