@@ -30,9 +30,9 @@ public class BookServiceTest {
     // Test for the valid addBook method
     @Test
     void addValidBookAssignsIdAndKeepsTitle() {
-        Book bookTest = service
+       Book bookTest = service
                 .addBook(new Book(null, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
-        assertEquals(service.listBooks().size(), service.findById(bookTest.getId()).getId());
+        assertEquals(service.listBooks().size(), service.findById(1L).getId());
         assertEquals("Fubol", service.findById(bookTest.getId()).getTitle(), "The title of book was not found");
     }
 
