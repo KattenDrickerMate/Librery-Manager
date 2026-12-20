@@ -33,10 +33,10 @@ public class BookServiceTest {
     @Test
     @DisplayName("Take a book and valid if the id is 1 and listBook size was 1 too")
     void addValidBookAssignsId() {
-       Book bookTest = service
+        Book bookTest = service
                 .addBook(new Book(null, "1212321", "Fubol", "Pepe Mesi", 1281, 6, new BigDecimal("1000")));
         assertEquals(1L, service.findById(bookTest.getId()).getId());
-        assertTrue(service.listBooks().size() == 1);
+        assertEquals(1, service.listBooks().size());
 
     }
 
@@ -65,24 +65,30 @@ public class BookServiceTest {
 
     // Test for the valid findByID method
     @Test
+    @DisplayName("find a book and compare to title")
     void findBookByIdReturnBook() {
         Book bookFind = service.addBook(
                 new Book(1L, "978-0-306-40615-2", "Empanada con ARROZ", "Gwyn", 1899, 40, new BigDecimal("3003")));
-        assertEquals(service.listBooks().get(0), service.findById(bookFind.getId()));
+        assertEquals("Empanada con ARROZ", service.findById(bookFind.getId()).getTitle(), "The book alredy not exist");
     }
 
     @Test
     @DisplayName("find book with non exist id and if not found throw BookNotFoundException")
-    void findBookByIdWithUnknowsThorws() {
-        Long nonExistedntId = 8993L;    
+    void findBookByIdWithUnknowsThrows() {
+        Long nonExistedntId = 8993L;
         BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.findById(nonExistedntId));
         assertEquals("Book with id: " + nonExistedntId + " wasn't found", res.getMessage());
     }
 
-
     // Test for the valid deleteBook method
-    //Method 1:check the book to delete alredy exist
+    // Method 1:If the book exist, then not is now
 
-    //Method 2:Validate if the book and its data exist
-
+    // Method 2:If the book not exist throw BookNotFoundException
+    @Test
+    @DisplayName("find book with by ID. Then if the book not exist throw BookNotFoundException")
+    void IfBookToDeleteUnknowsSoThrows() {
+        Long nonBookId = 23L;
+        BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.findById(nonBookId));
+        assertEquals("Book with id: " + nonBookId + " wasn't found", res.getMessage());
+    }
 }
