@@ -2,6 +2,8 @@ package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -106,6 +108,15 @@ public class BookServiceTest {
     }
 
     // Test for the valid listBook methods
+    @Test
+    void addTwoBooksAndReturnAList(){
+        Book bookOne = service.addBook(exampleBooks("23212jfds"));
+        Book bookTwo = service.addBook(exampleBooks("2fsk23554s"));
+        assertEquals(2, service.listBooks().size());
+        assertTrue(service.listBooks().get(0).equals(bookTwo));
+        assertTrue(service.listBooks().get(1).equals(bookTwo));
+
+    }
 
 
 }
