@@ -89,7 +89,7 @@ public class BookServiceTest {
     // Test for the valid deleteBook method
     
     @Test 
-    @DisplayName("If the book exist, then delete and not is now")
+    @DisplayName("If the book exist, compare to size of database and then delete book")
     void IfBookFoundByIdDeleteBook(){
         Book bookToDelete = service.addBook(new Book(null, "978-0-306-40615-2", "Dark Soul", "Botella dorada", 1199, 4, new BigDecimal("303")));
         
