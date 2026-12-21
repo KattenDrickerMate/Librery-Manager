@@ -1,13 +1,8 @@
 package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.math.BigDecimal;
-import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -31,8 +26,9 @@ public class BookServiceTest {
         service = new BookService(new MemorySaveBook());
     }
 
-    void books(){
-        //Aqui iria un libro :p
+    //There create a book, but just we need to add a isbn
+    private Book exampleBooks(String isbn){
+        return new Book(null, isbn, "example", "L", 1829, 3, new BigDecimal("700"));
     }
 
     // Test for the valid addBook method
@@ -90,7 +86,7 @@ public class BookServiceTest {
     
     @Test 
     @DisplayName("If the book exist, compare to size of database and then delete book")
-    void IfBookFoundByIdDeleteBook(){
+    void IfBookFoundThenDeleteBook(){
         Book bookToDelete = service.addBook(new Book(null, "978-0-306-40615-2", "Dark Soul", "Botella dorada", 1199, 4, new BigDecimal("303")));
         
         assertEquals(1, service.listBooks().size());
@@ -101,12 +97,15 @@ public class BookServiceTest {
         
     }
 
-    // Method 2:If the book not exist throw BookNotFoundException
     @Test
     @DisplayName("find book with by ID. Then if the book not exist throw BookNotFoundException")
-    void IfBookToDeleteUnknowsSoThrows() {
+    void ifBookToDeleteUnknowsSoThrows() {
         Long nonBookId = 23L;
-        BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.findById(nonBookId));
+        BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.deleteBook(nonBookId));
         assertEquals("Book with id: " + nonBookId + " wasn't found", res.getMessage());
     }
+
+    // Test for the valid listBook methods
+
+
 }
