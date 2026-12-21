@@ -2,10 +2,12 @@ package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
+import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -27,6 +29,10 @@ public class BookServiceTest {
     @BeforeEach
     void setUp() {
         service = new BookService(new MemorySaveBook());
+    }
+
+    void books(){
+        //Aqui iria un libro :p
     }
 
     // Test for the valid addBook method
@@ -81,7 +87,19 @@ public class BookServiceTest {
     }
 
     // Test for the valid deleteBook method
-    // Method 1:If the book exist, then not is now
+    
+    @Test 
+    @DisplayName("If the book exist, then delete and not is now")
+    void IfBookFoundByIdDeleteBook(){
+        Book bookToDelete = service.addBook(new Book(null, "978-0-306-40615-2", "Dark Soul", "Botella dorada", 1199, 4, new BigDecimal("303")));
+        
+        assertEquals(1, service.listBooks().size());
+
+        service.deleteBook(bookToDelete.getId());
+        
+        assertEquals(0, service.listBooks().size());
+        
+    }
 
     // Method 2:If the book not exist throw BookNotFoundException
     @Test
