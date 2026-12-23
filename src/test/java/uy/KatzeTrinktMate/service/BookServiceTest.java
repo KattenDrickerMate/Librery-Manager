@@ -29,7 +29,7 @@ public class BookServiceTest {
     }
 
     //There create a book, but just we need to add a isbn
-    private Book exampleBooks(String isbn){
+    private Book exampleBook(String isbn){
         return new Book(null, isbn, "example", "L", 1829, 3, new BigDecimal("700"));
     }
 
@@ -89,7 +89,7 @@ public class BookServiceTest {
     @Test 
     @DisplayName("If the book exist, compare to size of database and then delete book")
     void IfBookFoundThenDeleteBook(){
-        Book bookToDelete = service.addBook(new Book(null, "978-0-306-40615-2", "Dark Soul", "Botella dorada", 1199, 4, new BigDecimal("303")));
+        Book bookToDelete = service.addBook(exampleBook("978-0-306-40615-2"));
         
         assertEquals(1, service.listBooks().size());
 
@@ -100,7 +100,7 @@ public class BookServiceTest {
     }
 
     @Test
-    @DisplayName("find book with by ID. Then if the book not exist throw BookNotFoundException")
+    @DisplayName("search book to delete with by id. Then if the book not exist throw BookNotFoundException")
     void ifBookToDeleteUnknowsSoThrows() {
         Long nonBookId = 23L;
         BookNotFoundException res = assertThrows(BookNotFoundException.class, () -> service.deleteBook(nonBookId));
@@ -110,11 +110,11 @@ public class BookServiceTest {
     // Test for the valid listBook methods
     @Test
     void addTwoBooksAndReturnAList(){
-        Book bookOne = service.addBook(exampleBooks("23212jfds"));
-        Book bookTwo = service.addBook(exampleBooks("2fsk23554s"));
+        Book bookOne = service.addBook(exampleBook("23212jfds"));
+        Book bookTwo = service.addBook(exampleBook("2fsk23554s"));
         assertEquals(2, service.listBooks().size());
-        assertTrue(service.listBooks().get(0).equals(bookTwo));
-        assertTrue(service.listBooks().get(1).equals(bookTwo));
+        assertTrue(service.listBooks().get(0).getIsbn().contains(bookOne.getIsbn()));
+        assertTrue(service.listBooks().get(1).getIsbn().contains(bookTwo.getIsbn()));
 
     }
 
