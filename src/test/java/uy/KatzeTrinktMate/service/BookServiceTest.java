@@ -109,6 +109,7 @@ public class BookServiceTest {
 
     // Test for the valid listBook methods
     @Test
+    @DisplayName("Add two books on data base and check to if listBooks contains the isbns")
     void addTwoBooksAndReturnAList(){
         Book bookOne = service.addBook(exampleBook("23212jfds"));
         Book bookTwo = service.addBook(exampleBook("2fsk23554s"));
