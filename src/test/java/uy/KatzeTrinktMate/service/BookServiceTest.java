@@ -112,10 +112,11 @@ public class BookServiceTest {
     void addTwoBooksAndReturnAList(){
         Book bookOne = service.addBook(exampleBook("23212jfds"));
         Book bookTwo = service.addBook(exampleBook("2fsk23554s"));
+        
         assertEquals(2, service.listBooks().size());
-        assertTrue(service.listBooks().get(0).getIsbn().contains(bookOne.getIsbn()));
-        assertTrue(service.listBooks().get(1).getIsbn().contains(bookTwo.getIsbn()));
-
+        assertTrue(service.listBooks().contains(bookOne));
+        assertTrue(service.listBooks().contains(bookTwo));
+        
     }
 
 
