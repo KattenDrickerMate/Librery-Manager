@@ -120,5 +120,21 @@ public class BookServiceTest {
         
     }
 
+    // Test for the valid adjustBook methods
+    @Test
+    @DisplayName("If there are 3 books in stock and add 5, the new stock will be 8m")
+    void addFiveStockInABookWithThreeToWillBeEight(){
+        Book book1 = service.addBook(exampleBook("jinfsdafiln"));
+        service.adjustStock(book1.getId(), 5);
+        assertEquals(8, book1.getStock());
+    }
+
+    @Test
+    void ifDropFiveBookInStockWithThreeCurrentThrow(){
+        Book book1 = service.addBook(exampleBook("jinfsdafiln"));
+        InvalidBookException resStock = assertThrows(InvalidBookException.class, () -> service.adjustStock(book1.getId(), -5));
+        assertEquals("Not enough stock: available " + book1.getStock() + ", requested: "
+                    + Math.abs(5) + " (" + (Math.abs(5) - book1.getStock()) + " missing). ", resStock.getMessage());
+    }
 
 }
