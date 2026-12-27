@@ -130,6 +130,7 @@ public class BookServiceTest {
     }
 
     @Test
+    @DisplayName("There is 3 books in stock and reduce 5, if is negative throw InvalidBookException")
     void ifDropFiveBookInStockWithThreeCurrentThrow(){
         Book book1 = service.addBook(exampleBook("jinfsdafiln"));
         InvalidBookException resStock = assertThrows(InvalidBookException.class, () -> service.adjustStock(book1.getId(), -5));
