@@ -181,13 +181,13 @@ public class BookServiceTest {
 
         List<Book> are = new ArrayList<>(service.searchOfBooks("pri"));
 
-        assertTrue(are.size() == 1);
+        assertEquals(1, are.size());
         assertEquals("Principito", are.get(0).getTitle());
 
     }
 
     @Test
-    @DisplayName("If wirted '' or null on the method return 0 positions in array")
+    @DisplayName("If wirted '' on the method return 0 positions in array")
     void ifThereNotTextOnTheMethodGetEmptySet() {
         //Books example but is not important :p
         service.addBook(exampleBook("kjsanda2j1"));
