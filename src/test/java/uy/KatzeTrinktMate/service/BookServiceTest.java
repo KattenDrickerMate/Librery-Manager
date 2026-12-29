@@ -28,8 +28,8 @@ public class BookServiceTest {
         service = new BookService(new MemorySaveBook());
     }
 
-    //There create a book, but just we need to add a isbn
-    private Book exampleBook(String isbn){
+    // There create a book, but just we need to add a isbn
+    private Book exampleBook(String isbn) {
         return new Book(null, isbn, "example", "L", 1829, 3, new BigDecimal("700"));
     }
 
@@ -85,18 +85,18 @@ public class BookServiceTest {
     }
 
     // Test for the valid deleteBook method
-    
-    @Test 
+
+    @Test
     @DisplayName("If the book exist, compare to size of database and then delete book")
-    void IfBookFoundThenDeleteBook(){
+    void IfBookFoundThenDeleteBook() {
         Book bookToDelete = service.addBook(exampleBook("978-0-306-40615-2"));
-        
+
         assertEquals(1, service.listBooks().size());
 
         service.deleteBook(bookToDelete.getId());
-        
+
         assertEquals(0, service.listBooks().size());
-        
+
     }
 
     @Test
@@ -110,32 +110,60 @@ public class BookServiceTest {
     // Test for the valid listBook methods
     @Test
     @DisplayName("Add two books on data base and check to if listBooks contains the isbns")
-    void addTwoBooksAndReturnAList(){
+    void addTwoBooksAndReturnAList() {
         Book bookOne = service.addBook(exampleBook("23212jfds"));
         Book bookTwo = service.addBook(exampleBook("2fsk23554s"));
-        
+
         assertEquals(2, service.listBooks().size());
         assertTrue(service.listBooks().contains(bookOne));
         assertTrue(service.listBooks().contains(bookTwo));
-        
+
     }
 
     // Test for the valid adjustBook methods
     @Test
-    @DisplayName("If there are 3 books in stock and add 5, the new stock will be 8m")
-    void addFiveStockInABookWithThreeToWillBeEight(){
+    @DisplayName("If there are 3 books in stock and add 5, the new stock will be 8")
+    void addFiveStockInABookWithThreeToWillBeEight() {
         Book book1 = service.addBook(exampleBook("jinfsdafiln"));
         service.adjustStock(book1.getId(), 5);
-        assertEquals(8, book1.getStock());
+        assertEquals(8, service.findById(book1.getId()).getStock());
     }
 
     @Test
     @DisplayName("There is 3 books in stock and reduce 5, if is negative throw InvalidBookException")
-    void ifDropFiveBookInStockWithThreeCurrentThrow(){
+    void ifDropFiveBookInStockWithThreeCurrentThrow() {
         Book book1 = service.addBook(exampleBook("jinfsdafiln"));
-        InvalidBookException resStock = assertThrows(InvalidBookException.class, () -> service.adjustStock(book1.getId(), -5));
-        assertEquals("Not enough stock: available " + book1.getStock() + ", requested: "
-                    + Math.abs(5) + " (" + (Math.abs(5) - book1.getStock()) + " missing). ", resStock.getMessage());
+        InvalidBookException resStock = assertThrows(InvalidBookException.class,
+                () -> service.adjustStock(book1.getId(), -5));
+        assertEquals("Not enough stock: available 3, requested: 5 (2 missing). ", resStock.getMessage());
+    }
+
+    // Test for the valid editBook methods
+    @Test
+    @DisplayName("Create book and edit its title and check if the title edited is same that wirted")
+    void changesBookAndCheckIfTitleBookIsChanged() {
+        Book bookTestEdit = service
+                .addBook(new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
+        
+        Book bookNewEdited = service.editBook(bookTestEdit.getId(),
+                new Book(null, "12392183dsa", "Libro pueba definitiva :D", "IDK", 2009, 128, new BigDecimal("8000")));
+        assertEquals("Libro pueba definitiva :D", service.findById(bookNewEdited.getId()).getTitle());
+    }
+
+    @Test
+    @DisplayName("")
+    void addTwoBooksAndEditOneWithIsbnOfFirstBooktoThrow(){
+        //Add books at DB
+        Book bookTestOne = service
+                .addBook(new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
+        Book bookTestTwo = service
+                .addBook(new Book(null, "jflsafqfn239", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
+        
+        //Edit second book with the isbn of first book
+        DuplicateIsbnException res = assertThrows(DuplicateIsbnException.class,() -> service.editBook(bookTestTwo.getId(), new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000"))));
+
+        assertEquals("The book with isbn: " + bookTestOne.getIsbn() + " already exists", res.getMessage());
+
     }
 
 }
