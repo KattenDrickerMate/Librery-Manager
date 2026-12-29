@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -166,6 +169,27 @@ public class BookServiceTest {
 
         assertEquals("The book with isbn: " + bookTestOne.getIsbn() + " already exists", res.getMessage());
 
+    }
+
+    // Test for the valid searchOfBooks methods
+    @Test
+    @DisplayName("")
+    void searchPartOfTitlesBookAndAppear() {
+        service.addBook(new Book(null, "12392183dsa", "Principito", "IDK", 2009, 128, new BigDecimal("8000")));
+        service.addBook(new Book(null, "k1el1fllkad", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
+
+        List<Book> are = new ArrayList<>(service.searchOfBooks("pri"));
+
+        assertTrue(are.size() == 1);
+        assertEquals("Principito", are.get(0).getTitle());
+
+    }
+
+    @Test
+    @DisplayName("")
+    void ifThereNotTextOnTheMethodGetEmptySet() {
+        Set<Book> res = service.searchOfBooks("");
+        assertTrue(res.isEmpty(), "The array is not empty, must there are some book");
     }
 
 }
