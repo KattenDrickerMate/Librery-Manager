@@ -144,23 +144,25 @@ public class BookServiceTest {
     void changesBookAndCheckIfTitleBookIsChanged() {
         Book bookTestEdit = service
                 .addBook(new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
-        
+
         Book bookNewEdited = service.editBook(bookTestEdit.getId(),
                 new Book(null, "12392183dsa", "Libro pueba definitiva :D", "IDK", 2009, 128, new BigDecimal("8000")));
         assertEquals("Libro pueba definitiva :D", service.findById(bookNewEdited.getId()).getTitle());
     }
 
     @Test
-    @DisplayName("")
-    void addTwoBooksAndEditOneWithIsbnOfFirstBooktoThrow(){
-        //Add books at DB
+    @DisplayName("Add two book to DB, Then edit a book with exist first ISBN, if alredy exist throw DuplicateIsbnException")
+    void addTwoBooksAndEditOneWithIsbnOfFirstBooktoThrow() {
+        // Add books at DB
         Book bookTestOne = service
-                .addBook(new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
+                .addBook(exampleBook("12392183dsa"));
         Book bookTestTwo = service
-                .addBook(new Book(null, "jflsafqfn239", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
-        
-        //Edit second book with the isbn of first book
-        DuplicateIsbnException res = assertThrows(DuplicateIsbnException.class,() -> service.editBook(bookTestTwo.getId(), new Book(null, "12392183dsa", "Test Title", "IDK", 2009, 128, new BigDecimal("8000"))));
+                .addBook(exampleBook("jflsafqfn239"));
+
+        // Edit second book with the isbn of first book
+        Book editBookDuplicate = exampleBook("12392183dsa");
+        DuplicateIsbnException res = assertThrows(DuplicateIsbnException.class,
+                () -> service.editBook(bookTestTwo.getId(), editBookDuplicate));
 
         assertEquals("The book with isbn: " + bookTestOne.getIsbn() + " already exists", res.getMessage());
 
