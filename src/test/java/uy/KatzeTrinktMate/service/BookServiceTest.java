@@ -1,6 +1,7 @@
 package uy.KatzeTrinktMate.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -173,7 +174,7 @@ public class BookServiceTest {
 
     // Test for the valid searchOfBooks methods
     @Test
-    @DisplayName("")
+    @DisplayName("Add to DB a two books, then use searchOfBooks wirting a part of a title of a book must be appear one book with its name")
     void searchPartOfTitlesBookAndAppear() {
         service.addBook(new Book(null, "12392183dsa", "Principito", "IDK", 2009, 128, new BigDecimal("8000")));
         service.addBook(new Book(null, "k1el1fllkad", "Test Title", "IDK", 2009, 128, new BigDecimal("8000")));
@@ -186,10 +187,14 @@ public class BookServiceTest {
     }
 
     @Test
-    @DisplayName("")
+    @DisplayName("If wirted '' or null on the method return 0 positions in array")
     void ifThereNotTextOnTheMethodGetEmptySet() {
+        //Books example but is not important :p
+        service.addBook(exampleBook("kjsanda2j1"));
+        service.addBook(exampleBook("kjsanda2j2"));
+        service.addBook(exampleBook("kjsanda2j3"));
         Set<Book> res = service.searchOfBooks("");
-        assertTrue(res.isEmpty(), "The array is not empty, must there are some book");
+        assertEquals(0, res.size());
     }
 
 }
